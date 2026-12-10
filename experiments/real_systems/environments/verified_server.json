@@ -1,0 +1,47 @@
+{
+  "observed_date": "2026-11-03",
+  "host_alias": "4090",
+  "record_type": "Observed installed versions and bounded execution evidence; not a full-budget rerun",
+  "seek": {
+    "python": "3.13.15",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "sympy": "1.14.0"
+  },
+  "baselines": {
+    "python": "3.10.20", "numpy": "2.2.6", "scipy": "1.15.3", "sympy": "1.13.1",
+    "torch": "2.5.1+cu121", "pandas": "2.3.3", "scikit-learn": "1.7.2",
+    "findiff": "0.12.1", "pysindy": "2.0.0", "jax": "0.6.2", "jaxlib": "0.6.2",
+    "jax-cuda12-plugin": "0.6.2", "jax-cuda12-pjrt": "0.6.2",
+    "flax": "0.10.7", "optax": "0.2.6", "pysr": "1.5.10", "juliacall": "0.9.26",
+    "juliapkg": "0.1.24", "symengine": "0.11.0", "psrn": "0.1.2", "deap": "1.3.3",
+    "PyYAML": "6.0.3", "click": "8.4.2", "psutil": "7.2.2"
+  },
+  "pse_patch": {
+    "upstream": "https://github.com/x66ccff/PSRN",
+    "base_distribution": "psrn==0.1.2",
+    "required_patch": "utils/pse_configs/regressor.py",
+    "installed_target": "psrn/model/regressor.py",
+    "bundled_sha256": "c8255f2235cd2593d44cd7e2f4cbfedd1f2b72901d3e491eb5ede9865ac57b35",
+    "git_commit": null,
+    "installed_wheel_record_entries_checked": 136,
+    "only_modified_record_entry": "psrn/model/regressor.py",
+    "note": "Installed package has no Git checkout metadata. The bundled and historical installed patch have identical normalized text; byte differences were line endings."
+  },
+  "pysr_julia": {
+    "julia": "1.13.1", "SymbolicRegression": "1.11.3",
+    "SymbolicRegression_git_tree_sha1": "d51c0ff45f3ad127872a338aa774acfd05f57ca1",
+    "lock_files": "environments/pysr_julia/Project.toml and Manifest.toml"
+  },
+  "bounded_checks": {
+    "prior_date": "2026-10-13",
+    "SEEK": {"passed": true, "seconds": 49.58, "settings": "resource tier 1, max active 3, two windows, length 20, one worker"},
+    "EQL": {"passed": true, "seconds": 78.10, "settings": "five iterations, one layer, no tuning, no BFGS"},
+    "SINDy": {"passed": true, "seconds": 1.77, "settings": "one polynomial library, no tuning"},
+    "WSINDy": {"passed": true, "seconds": 2.07, "settings": "one library and a shortened K scan"},
+    "PySR": {"passed": true, "seconds": 53.11, "settings": "five iterations, one population, maxsize 12, one worker, no tuning", "earlier_one_iteration_attempt_failed": true},
+    "PSE_current": {"date": "2026-11-03", "passed": true, "seconds": 10.1861,
+      "settings": "two seconds per derivative, Add/Mul/Identity/Pow2, topk 1, 32 samples, GPU 2",
+      "includes_new_trajectory_test_outputs": true}
+  }
+}

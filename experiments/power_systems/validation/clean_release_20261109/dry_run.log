@@ -1,0 +1,528 @@
+{
+  "system": "3_machine",
+  "configuration": {
+    "protocol": "dt001",
+    "case": "9",
+    "case_tag": "case9",
+    "machines": 3,
+    "dt": 0.01,
+    "eval_dt": 0.01,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 8,
+    "memory_gb": 32,
+    "workers": 4,
+    "pysr_jobs": 4,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 10,
+    "PSE_time_limit": 20,
+    "rtol": 1e-08,
+    "atol": 1e-10,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\3_machine\\data\\dt0.01",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "36000", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.01", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "4"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.01", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.01", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--n-jobs", "4", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.01\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6"]
+{
+  "system": "3_machine",
+  "configuration": {
+    "protocol": "mixed_dt",
+    "case": "9",
+    "case_tag": "case9",
+    "machines": 3,
+    "dt": 0.1,
+    "eval_dt": 0.005,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 8,
+    "memory_gb": 32,
+    "workers": 4,
+    "pysr_jobs": 4,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 24,
+    "PSE_time_limit": 20,
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\3_machine\\data\\dt0.1",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "86400", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.1", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "4"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.1", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.005", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--n-jobs", "4", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\3_machine\\dt0.1\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6"]
+{
+  "system": "5_machine",
+  "configuration": {
+    "protocol": "dt001",
+    "case": "14",
+    "case_tag": "case14",
+    "machines": 5,
+    "dt": 0.01,
+    "eval_dt": 0.01,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 16,
+    "memory_gb": 64,
+    "workers": 8,
+    "pysr_jobs": 4,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 10,
+    "PSE_time_limit": 20,
+    "rtol": 1e-08,
+    "atol": 1e-10,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\5_machine\\data\\dt0.01",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "36000", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.01", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "8"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.01", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.01", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--n-jobs", "4", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.01\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"]
+{
+  "system": "5_machine",
+  "configuration": {
+    "protocol": "mixed_dt",
+    "case": "14",
+    "case_tag": "case14",
+    "machines": 5,
+    "dt": 0.05,
+    "eval_dt": 0.005,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 16,
+    "memory_gb": 64,
+    "workers": 8,
+    "pysr_jobs": 8,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 24,
+    "PSE_time_limit": 20,
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\5_machine\\data\\dt0.05",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "86400", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.05", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "8"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.05", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.005", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--n-jobs", "8", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\5_machine\\dt0.05\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10"]
+{
+  "system": "7_machine",
+  "configuration": {
+    "protocol": "dt001",
+    "case": "57",
+    "case_tag": "case57",
+    "machines": 7,
+    "dt": 0.01,
+    "eval_dt": 0.01,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 16,
+    "memory_gb": 96,
+    "workers": 8,
+    "pysr_jobs": 4,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 10,
+    "PSE_time_limit": 20,
+    "rtol": 1e-08,
+    "atol": 1e-10,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\7_machine\\data\\dt0.01",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "36000", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.01", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "8"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.01", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.01", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--n-jobs", "4", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.01\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14"]
+{
+  "system": "7_machine",
+  "configuration": {
+    "protocol": "mixed_dt",
+    "case": "57",
+    "case_tag": "case57",
+    "machines": 7,
+    "dt": 0.05,
+    "eval_dt": 0.005,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 16,
+    "memory_gb": 96,
+    "workers": 8,
+    "pysr_jobs": 8,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 24,
+    "PSE_time_limit": 20,
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\7_machine\\data\\dt0.05",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "86400", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.05", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "8"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.05", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.005", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--n-jobs", "8", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\pool.npy", "--dt", "0.05", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\7_machine\\dt0.05\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14"]
+{
+  "system": "10_machine",
+  "configuration": {
+    "protocol": "dt001",
+    "case": "39",
+    "case_tag": "case39_athay79",
+    "machines": 10,
+    "dt": 0.01,
+    "eval_dt": 0.01,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 32,
+    "memory_gb": 128,
+    "workers": 16,
+    "pysr_jobs": 4,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 10,
+    "PSE_time_limit": 20,
+    "rtol": 1e-08,
+    "atol": 1e-10,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\10_machine\\data\\dt0.01",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "36000", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.01", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "16"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.01", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.01", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--n-jobs", "4", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14", "x15", "x16", "x17", "x18", "x19", "x20"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\pool.npy", "--dt", "0.01", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.01\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.01", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14", "x15", "x16", "x17", "x18", "x19", "x20"]
+{
+  "system": "10_machine",
+  "configuration": {
+    "protocol": "mixed_dt",
+    "case": "39",
+    "case_tag": "case39_athay79",
+    "machines": 10,
+    "dt": 0.1,
+    "eval_dt": 0.005,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 32,
+    "memory_gb": 128,
+    "workers": 16,
+    "pysr_jobs": 16,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 24,
+    "PSE_time_limit": 20,
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "data": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\power_systems\\10_machine\\data\\dt0.1",
+  "methods": [
+    "SEEK",
+    "PSE",
+    "WSINDy",
+    "SINDy",
+    "PySR",
+    "EQL"
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "output_if_run": "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods",
+  "training": false,
+  "dependency_validation": false
+}
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\diagnostic_launcher.py", "--source", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\koopman_symbolic_Sep02.py", "--sha256", "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732", "--budget-seconds", "86400", "--diagnostics", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\handi\\rep_00\\diagnostics", "--", "--input", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\splits\\rep_00\\koopman_pool.npy", "--dt", "0.1", "--output", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\handi\\rep_00\\koopman.json", "--seed", "42", "--validation-fraction", "0.3", "--resource-tier", "2", "--parallel-workers", "16"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\power\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\seeded_launcher.py", "--seed", "42", "--log-dir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\pse\\rep_00\\pse_logs", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\run_python_pse.py", "--datapath", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\pool.npy", "--dim", "all", "--dt", "0.1", "--yaml_file", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\pse\\rep_00\\pse_result.yaml", "--seed", "42", "--experiment_name", "pse_seed42", "--use_cpu", "true", "--time_limit", "20", "--probe", "none", "--save_derivative_csv", "false"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\wsindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\wsindy\\rep_00", "--seed", "42", "--val_ratio", "0.3", "--rollout_dt", "0.005", "--tune", "--polyorders", "1", "--K_step", "2"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\sparse\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\sindy_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\sindy\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--polyorders", "1"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\pysr\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\pysr_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\pysr\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--n-jobs", "16", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14", "x15", "x16", "x17", "x18", "x19", "x20"]
+[seed42 command; repeats use paired seeds42-51] ["C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\.envs\\eql\\bin\\python", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\utils\\core\\eql_for_handi.py", "--data", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\pool.npy", "--dt", "0.1", "--outdir", "C:\\Users\\Administrator\\Documents\\Codex\\power_clean_1109\\power_system\\new_runs\\clean_check_01\\10_machine\\dt0.1\\all_methods\\runs\\eql\\rep_00", "--seed", "42", "--validation-ratio", "0.3", "--rollout-dt", "0.005", "--tune", "--state-names", "x1", "x2", "x3", "x4", "x5", "x6", "x7", "x8", "x9", "x10", "x11", "x12", "x13", "x14", "x15", "x16", "x17", "x18", "x19", "x20"]

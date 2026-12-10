@@ -1,0 +1,99 @@
+{
+  "method": "PySR-rollout-MSE-complexity",
+  "data": "/home/data4/dataset/fixed_point/fixed_point_traj30_N15_dt100.npy",
+  "dt": 1.0,
+  "seed": 7,
+  "data_split": {
+    "protocol": "random_trajectory_level",
+    "n_trajectories": 30,
+    "n_train_trajectories": 21,
+    "n_validation_trajectories": 9,
+    "train_indices": [
+      29,
+      12,
+      13,
+      16,
+      0,
+      28,
+      6,
+      26,
+      20,
+      10,
+      21,
+      8,
+      14,
+      7,
+      23,
+      19,
+      3,
+      22,
+      25,
+      4,
+      15
+    ],
+    "validation_indices": [
+      2,
+      17,
+      1,
+      9,
+      11,
+      5,
+      18,
+      24,
+      27
+    ]
+  },
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "inner_equation_rule": "minimum PySR training loss; complexity breaks ties",
+  "selected_hyperparameters": {
+    "niterations": 30,
+    "populations": 20,
+    "maxsize": 30,
+    "binary_operators": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ]
+  },
+  "selection_validation_state_mse": 0.11042158162518331,
+  "selection_fitness": 0.9753852224604006,
+  "best_mse": 0.17800081075179414,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 68,
+  "complexity_definition": "sum of SymPy RHS preorder nodes",
+  "best_fitness": 0.9200728826634988,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 100,
+  "refit_time_seconds": 51.69940121402033,
+  "total_elapsed_seconds": 8328.788572789985,
+  "hyperparameter_grid": {
+    "niterations": [
+      30,
+      60,
+      100
+    ],
+    "populations": [
+      10,
+      20
+    ],
+    "maxsize": [
+      30,
+      50
+    ],
+    "binary_operators": [
+      [
+        "+",
+        "-",
+        "*"
+      ],
+      [
+        "+",
+        "-",
+        "*",
+        "/"
+      ]
+    ]
+  }
+}

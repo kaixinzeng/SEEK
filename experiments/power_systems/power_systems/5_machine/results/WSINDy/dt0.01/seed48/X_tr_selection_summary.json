@@ -1,0 +1,71 @@
+{
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "rollout_integrator": "RK4",
+  "observation_dt": 0.01,
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 1,
+  "val_ratio": 0.3,
+  "N_train": 7,
+  "K_grids": [
+    {
+      "polyorder": 1,
+      "library": "polynomial",
+      "library_terms": [
+        "polynomial"
+      ],
+      "P": 10,
+      "K_min": 2,
+      "K_max": 42,
+      "K_step": 2
+    },
+    {
+      "polyorder": 1,
+      "library": "polynomial_sin_cos",
+      "library_terms": [
+        "polynomial",
+        "sin",
+        "cos"
+      ],
+      "P": 30,
+      "K_min": 5,
+      "K_max": 42,
+      "K_step": 2
+    }
+  ],
+  "threshold_candidates": [
+    9.999999999999999e-06,
+    0.0001,
+    0.001,
+    0.01,
+    0.1
+  ],
+  "nu_candidates": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "selected": {
+    "trial_number": 12,
+    "state": "COMPLETE",
+    "polyorder": 1,
+    "library": "polynomial",
+    "library_terms": [
+      "polynomial"
+    ],
+    "K": 2,
+    "threshold": 0.01,
+    "nu": 0.001,
+    "max_iter": 300,
+    "P": 10,
+    "N_train": 7,
+    "K_min": 2,
+    "K_max": 42,
+    "mse": 0.006141955058478339,
+    "complexity": 148,
+    "fitness": 1.0416069298232202,
+    "elapsed_seconds": 0.12596546206623316,
+    "is_best": true
+  },
+  "train_elapsed_seconds": 242.09011557907797
+}

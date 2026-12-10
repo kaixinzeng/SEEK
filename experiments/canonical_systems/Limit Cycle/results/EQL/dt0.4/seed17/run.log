@@ -1,0 +1,50 @@
+/home/yry/SEEK/EQL/eql_for_SEEK.py:68: DeprecationWarning: FinDiff is deprecated, use Diff instead. See https://findiff.readthedocs.io/en/latest/ for the new API. To suppress this warning: import warnings; warnings.filterwarnings('ignore', message='FinDiff is deprecated')
+  return np.asarray(findiff.FinDiff(0, time_steps[0].item())(state))
+ERROR:2026-09-28 12:25:06,494:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_UNKNOWN
+WARNING:2026-09-28 12:25:06,507:jax._src.xla_bridge:794: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[data] experiment=Pendulum, shape=(30, 30, 2), split={'protocol': 'random_trajectory_level', 'n_trajectories': 30, 'n_train_trajectories': 21, 'n_validation_trajectories': 9, 'train_indices': [26, 3, 2, 10, 8, 9, 28, 14, 1, 20, 12, 7, 4, 25, 13, 16, 22, 6, 29, 17, 15], 'validation_indices': [0, 18, 21, 11, 5, 23, 27, 19, 24]}, backend=cpu
+[tune] evaluating 16 EQL combinations using validation rollout MSE plus symbolic complexity
+[tune] 1/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+/home/yry/SEEK/EQL/eql_for_SEEK.py:170: UserWarning: Explicitly requested dtype <class 'jax.numpy.float64'>  is not available, and will be truncated to dtype float32. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  return random.normal(key, shape, dtype) * stddev + mean
+[tune] validation state MSE=0.916979, complexity=183, fitness=0.561706
+[tune] 2/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.894197, complexity=290, fitness=0.551385
+[tune] 3/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.906524, complexity=1685, fitness=0.524537
+[tune] 4/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=6.97657, complexity=5538, fitness=0.125367
+[tune] 5/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.902978, complexity=94, fitness=0.587992
+[tune] 6/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.795348, complexity=116, fitness=0.612985
+[tune] 7/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.884114, complexity=203, fitness=0.566994
+[tune] 8/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=3.53422, complexity=5708, fitness=0.220545
+[tune] 9/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=1.23027, complexity=31, fitness=0.534018
+[tune] 10/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.822578, complexity=64, fitness=0.621288
+[tune] 11/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.879199, complexity=48, fitness=0.610804
+[tune] 12/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=inf, complexity=5063, fitness=1.01353e-12
+[tune] 13/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=1.4372, complexity=6, fitness=0.507352
+[tune] 14/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=1.2203, complexity=10, fitness=0.545512
+[tune] 15/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=1.20814, complexity=20, fitness=0.543354
+[tune] 16/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.684224, complexity=4403, fitness=0.593745
+[tune] selected {'n_iter': 10000, 'reg': 0.01, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}: validation state MSE=0.822578, complexity=64, fitness=0.621288
+[done] results written to /home/data4/yry/SEEK/results/EQL_results_20260923/limit_cyc/dt0.4/seed17

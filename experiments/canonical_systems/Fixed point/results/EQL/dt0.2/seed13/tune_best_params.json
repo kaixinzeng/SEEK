@@ -1,0 +1,84 @@
+{
+  "experiment": "Pendulum",
+  "method": "EQL-L0-rollout-MSE-complexity",
+  "data": "/home/data4/yry/SEEK/dataset_20260716/fixed_point/fixed_point_traj30_N15_dt20.npy",
+  "dt": 0.2,
+  "seed": 13,
+  "data_split": {
+    "protocol": "random_trajectory_level",
+    "n_trajectories": 30,
+    "n_train_trajectories": 21,
+    "n_validation_trajectories": 9,
+    "train_indices": [
+      21,
+      0,
+      19,
+      4,
+      11,
+      9,
+      27,
+      13,
+      5,
+      14,
+      24,
+      23,
+      3,
+      12,
+      20,
+      2,
+      6,
+      28,
+      10,
+      16,
+      18
+    ],
+    "validation_indices": [
+      22,
+      15,
+      26,
+      1,
+      25,
+      8,
+      7,
+      29,
+      17
+    ]
+  },
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "selected_hyperparameters": {
+    "n_iter": 10000,
+    "reg": 0.01,
+    "n_layers": 1,
+    "functions": "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log"
+  },
+  "selection_validation_state_mse": 0.015140105500108704,
+  "selection_fitness": 1.0715879279076732,
+  "best_mse": 0.006825090776199329,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 29,
+  "best_fitness": 1.079723404628688,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 20,
+  "refit_time_seconds": 97.55839596700389,
+  "total_elapsed_seconds": 6194.670970863022,
+  "hyperparameter_grid": {
+    "n_iter": [
+      10000
+    ],
+    "reg": [
+      0.0001,
+      0.001,
+      0.01,
+      0.05
+    ],
+    "n_layers": [
+      1,
+      2
+    ],
+    "functions": [
+      "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log",
+      "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+    ]
+  }
+}

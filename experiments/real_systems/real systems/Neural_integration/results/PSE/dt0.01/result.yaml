@@ -1,0 +1,82 @@
+Neural_integration/data/train_dt0.01.npy
+target_dims:
+- dx
+- dy
+- dz
+probe_by_dim:
+  dx: null
+  dy: null
+  dz: null
+dt: 0.01
+data_split:
+  protocol: first_80_percent_development_common_high_resolution_test
+  train_and_selection_ratio: 0.8
+  test_ratio: 0.19999999999999996
+  development_split_index: 48
+  development_points_per_trajectory: 48
+  test_split_index_in_reference: 48
+  test_points_per_trajectory: 12
+  test_source: /home/user/kq/shijie/github_repos/real-world-examples/Neural_integration/data/train_dt0.01.npy
+  test_dt: 0.01
+  test_trajectory_indices:
+  - 0
+  - 1
+  test_standardize_mean: null
+  test_standardize_std: null
+  separate_validation_set: false
+  test_used_for_selection: false
+test_derivative_nmse: 1.0476116924555339
+success: false
+all_dimensions_train_time_cost_seconds: 1208.7234165668488
+dimensions:
+- target_dim: dx
+  probe: null
+  success: false
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: 2.964028*x0 + 17.770419*x1 - 17.167364*(x0 - 0.756244*x2 + 0.605973)**2.0
+    - 112.21043*sin(0.198293*x1) + 2.715804
+  reward: 0.2161080423400959
+  loss: 8.413269996643066
+  complexity: 17
+  selected_operators_time_cost_seconds: 600.9638249874115
+  all_operators_time_cost_seconds: 600.9638249874115
+- target_dim: dy
+  probe: null
+  success: false
+  operators: *id001
+  expression: 0.258076*x0**6.0/(0.952219085978219*x0 - 0.597305577400759*x1 - x2 -
+    0.587920393192885) - 34.120246*x1 + 0.963608*x1**2.0*x2 - 7.223632
+  reward: 0.041504970980660735
+  loss: 349.9234313964844
+  complexity: 20
+  selected_operators_time_cost_seconds: 607.6443376541138
+  all_operators_time_cost_seconds: 607.6443376541138
+- target_dim: dz
+  probe: null
+  success: true
+  operators: *id001
+  expression: '0.0'
+  reward: 1.0
+  loss: 0.0
+  complexity: 0
+  selected_operators_time_cost_seconds: 0.11525392532348633
+  all_operators_time_cost_seconds: 0.11525392532348633
+hyperparameters:
+  n_inputs: 3
+  use_constant: true
+  n_down_sample: 3000
+  topk: 10
+  threshold: 1.0e-20
+  seed: 0

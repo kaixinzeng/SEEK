@@ -1,0 +1,71 @@
+{
+  "experiment": "Wheel Shimmy",
+  "method": "EQL-L0-rollout-MSE-complexity",
+  "data": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Wheel_shimmy/data/train_dt0.11.npy",
+  "dt": 0.11,
+  "seed": 42,
+  "data_split": {
+    "protocol": "chronological_train_validation_same_80_untouched_test_20",
+    "train_and_selection_ratio": 0.8,
+    "test_ratio": 0.2,
+    "separate_validation_set": false,
+    "test_used_for_selection": false,
+    "development_split_index": 22,
+    "development_shape": [
+      2,
+      22,
+      2
+    ],
+    "test_split_index_in_reference": 493,
+    "test_shape": [
+      2,
+      123,
+      2
+    ],
+    "test_source": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Wheel_shimmy/data/reference_trajectories.npy",
+    "test_dt": 0.005,
+    "test_trajectory_indices": [
+      0,
+      1
+    ]
+  },
+  "validation_is_training": true,
+  "test_rollout_mse": 0.8573774649191716,
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "selected_hyperparameters": {
+    "n_iter": 10000,
+    "reg": 0.05,
+    "n_layers": 2,
+    "functions": "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+  },
+  "selection_validation_state_mse": 1.6789092969282244,
+  "selection_fitness": 0.37328624793198417,
+  "best_mse": 1.6789092969282244,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 5424,
+  "best_fitness": 0.37328624793198417,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 11,
+  "refit_time_seconds": 110.39884157699998,
+  "total_elapsed_seconds": 2470.3188020830275,
+  "hyperparameter_grid": {
+    "n_iter": [
+      10000
+    ],
+    "reg": [
+      0.0001,
+      0.001,
+      0.01,
+      0.05
+    ],
+    "n_layers": [
+      1,
+      2
+    ],
+    "functions": [
+      "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log",
+      "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+    ]
+  }
+}

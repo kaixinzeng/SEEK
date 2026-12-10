@@ -1,0 +1,86 @@
+{
+  "method": "PySR-rollout-MSE-complexity",
+  "data": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Wheel_shimmy/data/train_dt0.08.npy",
+  "dt": 0.08,
+  "seed": 42,
+  "data_split": {
+    "protocol": "chronological_train_validation_same_80_untouched_test_20",
+    "train_and_selection_ratio": 0.8,
+    "test_ratio": 0.2,
+    "separate_validation_set": false,
+    "test_used_for_selection": false,
+    "development_split_index": 31,
+    "development_shape": [
+      2,
+      31,
+      2
+    ],
+    "test_split_index_in_reference": 493,
+    "test_shape": [
+      2,
+      123,
+      2
+    ],
+    "test_source": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Wheel_shimmy/data/reference_trajectories.npy",
+    "test_dt": 0.005,
+    "test_trajectory_indices": [
+      0,
+      1
+    ]
+  },
+  "validation_is_training": true,
+  "test_rollout_mse": 0.2655678434843242,
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "inner_equation_rule": "minimum PySR training loss; complexity breaks ties",
+  "selected_hyperparameters": {
+    "niterations": 30,
+    "populations": 10,
+    "maxsize": 30,
+    "binary_operators": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ]
+  },
+  "selection_validation_state_mse": 1.5349321965778324,
+  "selection_fitness": 0.4646052132074506,
+  "best_mse": 3.348975176603815,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 64,
+  "complexity_definition": "sum of SymPy RHS preorder nodes after 1e-10 top-level coefficient cutoff",
+  "best_fitness": 0.3025541329261746,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 8,
+  "refit_time_seconds": 70.90719191700919,
+  "total_elapsed_seconds": 5710.3084296229645,
+  "hyperparameter_grid": {
+    "niterations": [
+      30,
+      60,
+      100
+    ],
+    "populations": [
+      10,
+      20
+    ],
+    "maxsize": [
+      30,
+      50
+    ],
+    "binary_operators": [
+      [
+        "+",
+        "-",
+        "*"
+      ],
+      [
+        "+",
+        "-",
+        "*",
+        "/"
+      ]
+    ]
+  }
+}

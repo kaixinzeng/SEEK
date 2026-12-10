@@ -1,0 +1,50 @@
+/home/yry/SEEK/EQL/eql_for_SEEK.py:68: DeprecationWarning: FinDiff is deprecated, use Diff instead. See https://findiff.readthedocs.io/en/latest/ for the new API. To suppress this warning: import warnings; warnings.filterwarnings('ignore', message='FinDiff is deprecated')
+  return np.asarray(findiff.FinDiff(0, time_steps[0].item())(state))
+ERROR:2026-09-27 20:47:49,346:jax._src.xla_bridge:444: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax/_src/xla_bridge.py", line 442, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 324, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/yry/.conda/envs/SEEK/lib/python3.10/site-packages/jax_plugins/xla_cuda12/__init__.py", line 281, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_UNKNOWN
+WARNING:2026-09-27 20:47:49,375:jax._src.xla_bridge:794: An NVIDIA GPU may be present on this machine, but a CUDA-enabled jaxlib is not installed. Falling back to cpu.
+[data] experiment=Pendulum, shape=(300, 10, 2), split={'protocol': 'random_trajectory_level', 'n_trajectories': 300, 'n_train_trajectories': 210, 'n_validation_trajectories': 90, 'train_indices': [224, 29, 24, 164, 146, 112, 116, 237, 175, 33, 243, 291, 63, 123, 226, 66, 49, 229, 238, 298, 139, 299, 0, 98, 128, 85, 108, 143, 204, 83, 182, 4, 296, 57, 220, 99, 59, 179, 271, 288, 290, 46, 198, 120, 30, 228, 56, 180, 246, 169, 282, 127, 230, 144, 42, 250, 177, 76, 205, 7, 73, 219, 221, 233, 152, 32, 15, 94, 107, 234, 147, 264, 35, 241, 87, 206, 259, 170, 213, 201, 195, 285, 240, 268, 64, 10, 197, 275, 260, 93, 281, 284, 5, 208, 193, 203, 58, 104, 225, 6, 276, 149, 163, 214, 74, 207, 190, 111, 293, 106, 148, 289, 244, 65, 185, 141, 156, 132, 100, 211, 31, 118, 119, 286, 167, 38, 222, 277, 82, 50, 84, 247, 251, 162, 75, 124, 105, 266, 129, 295, 196, 8, 40, 172, 249, 110, 47, 270, 48, 18, 43, 17, 258, 166, 90, 117, 153, 19, 78, 160, 114, 72, 68, 209, 215, 136, 131, 1, 187, 227, 178, 181, 133, 223, 248, 168, 263, 142, 245, 27, 138, 89, 23, 96, 79, 287, 192, 242, 171, 67, 145, 297, 81, 231, 37, 140, 34, 125, 236, 253, 176, 92, 109, 280, 71, 161, 269, 91, 80, 191], 'validation_indices': [174, 113, 86, 239, 12, 252, 261, 39, 200, 61, 122, 279, 126, 184, 151, 188, 130, 218, 70, 16, 283, 189, 2, 150, 274, 135, 11, 278, 41, 154, 294, 173, 53, 14, 60, 25, 155, 212, 199, 194, 88, 232, 159, 77, 267, 255, 103, 54, 202, 62, 216, 121, 265, 137, 44, 115, 157, 165, 292, 69, 217, 52, 210, 22, 257, 256, 3, 55, 134, 26, 101, 97, 272, 51, 36, 13, 183, 186, 102, 273, 262, 28, 254, 21, 9, 235, 95, 20, 158, 45]}, backend=cpu
+[tune] evaluating 16 EQL combinations using validation rollout MSE plus symbolic complexity
+[tune] 1/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+/home/yry/SEEK/EQL/eql_for_SEEK.py:170: UserWarning: Explicitly requested dtype <class 'jax.numpy.float64'>  is not available, and will be truncated to dtype float32. To enable more dtypes, set the jax_enable_x64 configuration option or the JAX_ENABLE_X64 shell environment variable. See https://github.com/jax-ml/jax#current-gotchas for more.
+  return random.normal(key, shape, dtype) * stddev + mean
+[tune] validation state MSE=1.03884, complexity=254, fitness=0.518558
+[tune] 2/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.90626, complexity=169, fitness=0.567543
+[tune] 3/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=inf, complexity=5476, fitness=1.28534e-13
+[tune] 4/16 {'n_iter': 10000, 'reg': 0.0001, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=8.84469, complexity=5490, fitness=0.101578
+[tune] 5/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=1.08783, complexity=155, fitness=0.525036
+[tune] 6/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.931489, complexity=113, fitness=0.574571
+[tune] 7/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=inf, complexity=5498, fitness=1.15145e-13
+[tune] 8/16 {'n_iter': 10000, 'reg': 0.001, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=6.35697, complexity=5476, fitness=0.135925
+[tune] 9/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.864514, complexity=67, fitness=0.607867
+[tune] 10/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=2.54311, complexity=83, fitness=0.348272
+[tune] 11/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=inf, complexity=5452, fitness=1.44921e-13
+[tune] 12/16 {'n_iter': 10000, 'reg': 0.01, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=9.0839, complexity=5722, fitness=0.099168
+[tune] 13/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 1, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=0.829307, complexity=38, fitness=0.629351
+[tune] 14/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=0.238743, complexity=41, fitness=0.888735
+[tune] 15/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 2, 'functions': 'id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log'}
+[tune] validation state MSE=inf, complexity=5195, fitness=5.23843e-13
+[tune] 16/16 {'n_iter': 10000, 'reg': 0.05, 'n_layers': 2, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}
+[tune] validation state MSE=13.3492, complexity=5056, fitness=0.0696904
+[tune] selected {'n_iter': 10000, 'reg': 0.05, 'n_layers': 1, 'functions': 'id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log'}: validation state MSE=0.238743, complexity=41, fitness=0.888735
+[done] results written to /home/data4/yry/SEEK/results/EQL_results_20260923/duffing/dt0.3/seed11

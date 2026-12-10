@@ -1,0 +1,837 @@
+{
+  "SEEK": {
+    "source": "utils/core/koopman_symbolic_Sep02.py",
+    "sha256": "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+    "arguments": [
+      {
+        "flags": [
+          "--input"
+        ],
+        "keywords": {
+          "type": "Path",
+          "help": "'NPY/NPZ trajectory array with shape (trajectory, time, state).'"
+        },
+        "line": 15407
+      },
+      {
+        "flags": [
+          "--dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "help": "'Sampling interval.'"
+        },
+        "line": 15408
+      },
+      {
+        "flags": [
+          "--output"
+        ],
+        "keywords": {
+          "type": "Path",
+          "help": "'Output JSON path; prints to stdout when omitted.'"
+        },
+        "line": 15409
+      },
+      {
+        "flags": [
+          "--seed"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "11",
+          "help": "'Random seed used for the internal trajectory split (default: 11).'"
+        },
+        "line": 15410
+      },
+      {
+        "flags": [
+          "--validation-fraction"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.25",
+          "help": "'Fraction of trajectories reserved for model selection (default: 0.25).'"
+        },
+        "line": 15411
+      },
+      {
+        "flags": [
+          "--resource-tier"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "3",
+          "help": "'Expression-search budget; larger values search more candidates and take longer (default: 3).'"
+        },
+        "line": 15412
+      },
+      {
+        "flags": [
+          "--max-active-per-dim",
+          "--max-active"
+        ],
+        "keywords": {
+          "dest": "'max_active_per_dim'",
+          "type": "int",
+          "default": "9",
+          "help": "'Maximum retained terms in each output equation (default: 9).'"
+        },
+        "line": 15413
+      },
+      {
+        "flags": [
+          "--mdl-complexity-weight"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "1.0",
+          "help": "'Multiplier on structural complexity in MDL selection; smaller values favor predictive fit (default: 1.0).'"
+        },
+        "line": 15414
+      },
+      {
+        "flags": [
+          "--min-heldout-improvement-fraction"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "1.0",
+          "help": "'Minimum fraction of held-out trajectories on which a challenger is no worse; at least one must strictly improve (default: 1.0).'"
+        },
+        "line": 15415
+      },
+      {
+        "flags": [
+          "--export-coef-rel-floor"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.005",
+          "help": "'Relative contribution threshold used to remove negligible exported coefficients (default: 0.005).'"
+        },
+        "line": 15416
+      },
+      {
+        "flags": [
+          "--structure-switch-delta-bic"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "2.0",
+          "help": "'Minimum BIC improvement required when changing symbolic structure (default: 2).'"
+        },
+        "line": 15417
+      },
+      {
+        "flags": [
+          "--parallel-workers",
+          "--workers"
+        ],
+        "keywords": {
+          "dest": "'parallel_workers'",
+          "type": "int",
+          "default": "48",
+          "help": "'Maximum workers shared by thread and process pools; 1 disables parallel execution (default: 48).'"
+        },
+        "line": 15418
+      }
+    ]
+  },
+  "PSE": {
+    "source": "utils/core/run_python_pse.py",
+    "sha256": "1e62f7dd7afc853076901e8649a49cf13fb3697815da794912a23dcefaf54db1",
+    "arguments": []
+  },
+  "WSINDy": {
+    "source": "utils/core/wsindy_for_handi.py",
+    "sha256": "acd5005a224b76f212ea9104e6a2374df0827f82fdac880674175327b5b8facd",
+    "arguments": [
+      {
+        "flags": [
+          "--data"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "'E:\\\\Essay\\\\HANDI\\\\code_2026\\\\test\\\\dataset\\\\duffing\\\\duff_traj300_N10_dt10.npy'",
+          "help": "'Path: numpy .npy, shape (N,T,d)'"
+        },
+        "line": 632
+      },
+      {
+        "flags": [
+          "--dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.1",
+          "help": "'Observation/training-data sampling interval'"
+        },
+        "line": 634
+      },
+      {
+        "flags": [
+          "--rollout_dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.01",
+          "help": "'Fine RK4 simulation interval; canonical uses 0.01'"
+        },
+        "line": 636
+      },
+      {
+        "flags": [
+          "--polyorders"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "'1,2,3'",
+          "help": "'Comma-separated candidate polynomial orders, e.g. 3 or 2,3,4. Each order is evaluated by exhaustive grid search.'"
+        },
+        "line": 638
+      },
+      {
+        "flags": [
+          "--libraries"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "'polynomial; polynomial,sin,cos'",
+          "help": "'Semicolon-separated function library candidates. Supported: polynomial; polynomial,sin,cos'"
+        },
+        "line": 641
+      },
+      {
+        "flags": [
+          "--include_bias",
+          "--include-bias"
+        ],
+        "keywords": {
+          "dest": "'include_bias'",
+          "type": "_parse_bool",
+          "nargs": "'?'",
+          "const": "True",
+          "default": "False",
+          "help": "'Include a constant term in the polynomial library (default: false)'"
+        },
+        "line": 644
+      },
+      {
+        "flags": [
+          "--outdir"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "'E:\\\\Essay\\\\HANDI\\\\code_2025\\\\fixed_point\\\\wsindy_out\\\\wsindy_out_4'"
+        },
+        "line": 653
+      },
+      {
+        "flags": [
+          "--seed"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "3407"
+        },
+        "line": 654
+      },
+      {
+        "flags": [
+          "--tune"
+        ],
+        "keywords": {
+          "action": "'store_true'",
+          "default": "True"
+        },
+        "line": 655
+      },
+      {
+        "flags": [
+          "--val_ratio"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.3",
+          "help": "'Validation trajectory ratio for tuning'"
+        },
+        "line": 656
+      },
+      {
+        "flags": [
+          "--K_step"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "2",
+          "help": "'Inclusive K-grid step; K bounds are calculated automatically.'"
+        },
+        "line": 659
+      },
+      {
+        "flags": [
+          "--thresholds"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "','.join((f'{value:.16g}' for value in np.logspace(-5, -1, 5)))",
+          "help": "'Comma-separated SR3 threshold grid.'"
+        },
+        "line": 661
+      },
+      {
+        "flags": [
+          "--nus"
+        ],
+        "keywords": {
+          "type": "str",
+          "default": "','.join((f'{value:.16g}' for value in np.logspace(-3, 0, 4)))",
+          "help": "'Comma-separated SR3 relaxation-nu grid.'"
+        },
+        "line": 664
+      },
+      {
+        "flags": [
+          "--optimizer_max_iter"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "300"
+        },
+        "line": 667
+      }
+    ]
+  },
+  "SINDy": {
+    "source": "utils/core/sindy_for_handi.py",
+    "sha256": "f5670c58c742bbec7d5c6770f8695c7b75d0ef4522b65be4dbf4ec37bcfcbc16",
+    "arguments": [
+      {
+        "flags": [
+          "--data"
+        ],
+        "keywords": {
+          "type": "Path",
+          "required": "True",
+          "help": "'State trajectory .npy file.'"
+        },
+        "line": 468
+      },
+      {
+        "flags": [
+          "--dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "required": "True",
+          "help": "'Sampling interval.'"
+        },
+        "line": 469
+      },
+      {
+        "flags": [
+          "--outdir"
+        ],
+        "keywords": {
+          "type": "Path",
+          "required": "True",
+          "help": "'Result directory.'"
+        },
+        "line": 470
+      },
+      {
+        "flags": [
+          "--polyorders"
+        ],
+        "keywords": {
+          "default": "'1,2,3,4'",
+          "help": "'Comma-separated polynomial orders, matching the WSINDy interface.'"
+        },
+        "line": 471
+      },
+      {
+        "flags": [
+          "--libraries"
+        ],
+        "keywords": {
+          "default": "'polynomial;polynomial,sin,cos'",
+          "help": "'Semicolon-separated library candidates, matching WSINDy.'"
+        },
+        "line": 476
+      },
+      {
+        "flags": [
+          "--thresholds"
+        ],
+        "keywords": {
+          "default": "','.join((f'{value:.16g}' for value in DEFAULT_THRESHOLDS))",
+          "help": "\"Comma-separated STLSQ thresholds; default is logspace(-5, -1, 10) to match WSINDy's threshold range and 20-fit budget per operator library.\""
+        },
+        "line": 481
+      },
+      {
+        "flags": [
+          "--alphas"
+        ],
+        "keywords": {
+          "default": "','.join((f'{value:.16g}' for value in MDBENCH_ALPHAS))",
+          "help": "'Comma-separated STLSQ ridge parameters; MDBench defaults to 1e-5,1e-4.'"
+        },
+        "line": 489
+      },
+      {
+        "flags": [
+          "--optimizer-max-iter"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "300"
+        },
+        "line": 494
+      },
+      {
+        "flags": [
+          "--validation-ratio"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.3"
+        },
+        "line": 495
+      },
+      {
+        "flags": [
+          "--rollout-dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.01",
+          "help": "'Fine RK4 integration interval used for validation state MSE.'"
+        },
+        "line": 496
+      },
+      {
+        "flags": [
+          "--complexity-lam"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.1"
+        },
+        "line": 502
+      },
+      {
+        "flags": [
+          "--complexity-scale"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "200.0"
+        },
+        "line": 503
+      },
+      {
+        "flags": [
+          "--coefficient-tolerance"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "1e-10"
+        },
+        "line": 504
+      },
+      {
+        "flags": [
+          "--seed"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "3407",
+          "help": "'Random seed for the reproducible trajectory-level train/validation split.'"
+        },
+        "line": 505
+      },
+      {
+        "flags": [
+          "--include-bias"
+        ],
+        "keywords": {
+          "action": "'store_true'",
+          "help": "'Include a constant term in the WSINDy-style operator library.'"
+        },
+        "line": 511
+      },
+      {
+        "flags": [
+          "--tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_true'"
+        },
+        "line": 517
+      },
+      {
+        "flags": [
+          "--no-tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_false'"
+        },
+        "line": 518
+      }
+    ]
+  },
+  "PySR": {
+    "source": "utils/core/pysr_for_handi.py",
+    "sha256": "819e4a956353cf3b564a34d2897ac7c4b8ebbcb9e355fb8cbed031b459372f92",
+    "arguments": [
+      {
+        "flags": [
+          "--data"
+        ],
+        "keywords": {
+          "type": "Path",
+          "required": "True"
+        },
+        "line": 604
+      },
+      {
+        "flags": [
+          "--dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "required": "True"
+        },
+        "line": 605
+      },
+      {
+        "flags": [
+          "--outdir"
+        ],
+        "keywords": {
+          "type": "Path",
+          "required": "True"
+        },
+        "line": 606
+      },
+      {
+        "flags": [
+          "--validation-ratio"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.3"
+        },
+        "line": 607
+      },
+      {
+        "flags": [
+          "--rollout-dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.01",
+          "help": "'Fixed RK4 step; --dt must be an integer multiple of this value.'"
+        },
+        "line": 608
+      },
+      {
+        "flags": [
+          "--complexity-lam"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.1"
+        },
+        "line": 614
+      },
+      {
+        "flags": [
+          "--complexity-scale"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "200.0"
+        },
+        "line": 615
+      },
+      {
+        "flags": [
+          "--state-names"
+        ],
+        "keywords": {
+          "nargs": "'+'",
+          "default": "None"
+        },
+        "line": 616
+      },
+      {
+        "flags": [
+          "--tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_true'"
+        },
+        "line": 618
+      },
+      {
+        "flags": [
+          "--no-tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_false'"
+        },
+        "line": 619
+      },
+      {
+        "flags": [
+          "--niterations"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "60"
+        },
+        "line": 621
+      },
+      {
+        "flags": [
+          "--populations"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "15"
+        },
+        "line": 622
+      },
+      {
+        "flags": [
+          "--maxsize"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "40"
+        },
+        "line": 623
+      },
+      {
+        "flags": [
+          "--binary-operators"
+        ],
+        "keywords": {
+          "default": "'+,-,*,/'"
+        },
+        "line": 624
+      },
+      {
+        "flags": [
+          "--unary-operators"
+        ],
+        "keywords": {
+          "default": "'sin,exp,log,sqrt'"
+        },
+        "line": 625
+      },
+      {
+        "flags": [
+          "--n-jobs"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "4"
+        },
+        "line": 626
+      },
+      {
+        "flags": [
+          "--seed"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "42"
+        },
+        "line": 627
+      }
+    ]
+  },
+  "EQL": {
+    "source": "utils/core/eql_for_handi.py",
+    "sha256": "cf9620fba43104fa4fa477417d6d3d9cec651effba31f04ca71e9a3513c41530",
+    "arguments": [
+      {
+        "flags": [
+          "--data"
+        ],
+        "keywords": {
+          "type": "Path",
+          "default": "config.default_data"
+        },
+        "line": 1083
+      },
+      {
+        "flags": [
+          "--dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "config.default_dt"
+        },
+        "line": 1084
+      },
+      {
+        "flags": [
+          "--outdir"
+        ],
+        "keywords": {
+          "type": "Path",
+          "default": "config.default_outdir"
+        },
+        "line": 1085
+      },
+      {
+        "flags": [
+          "--validation-ratio"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.3"
+        },
+        "line": 1086
+      },
+      {
+        "flags": [
+          "--rollout-dt"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.01",
+          "help": "'Fixed RK4 step; --dt must be an integer multiple of this value.'"
+        },
+        "line": 1087
+      },
+      {
+        "flags": [
+          "--complexity-lam"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.1"
+        },
+        "line": 1093
+      },
+      {
+        "flags": [
+          "--complexity-scale"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "200.0"
+        },
+        "line": 1094
+      },
+      {
+        "flags": [
+          "--state-names"
+        ],
+        "keywords": {
+          "nargs": "'+'",
+          "default": "list(config.default_state_names)"
+        },
+        "line": 1095
+      },
+      {
+        "flags": [
+          "--tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_true'"
+        },
+        "line": 1097
+      },
+      {
+        "flags": [
+          "--no-tune"
+        ],
+        "keywords": {
+          "dest": "'tune'",
+          "action": "'store_false'"
+        },
+        "line": 1098
+      },
+      {
+        "flags": [
+          "--n-iter"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "config.single_run_n_iter"
+        },
+        "line": 1100
+      },
+      {
+        "flags": [
+          "--reg"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "config.single_run_reg"
+        },
+        "line": 1101
+      },
+      {
+        "flags": [
+          "--n-layers"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "config.single_run_n_layers"
+        },
+        "line": 1102
+      },
+      {
+        "flags": [
+          "--functions"
+        ],
+        "keywords": {
+          "default": "config.single_run_functions"
+        },
+        "line": 1103
+      },
+      {
+        "flags": [
+          "--drop-rate"
+        ],
+        "keywords": {
+          "type": "float",
+          "default": "0.5"
+        },
+        "line": 1104
+      },
+      {
+        "flags": [
+          "--seed"
+        ],
+        "keywords": {
+          "type": "int",
+          "default": "42"
+        },
+        "line": 1105
+      },
+      {
+        "flags": [
+          "--no-bfgs"
+        ],
+        "keywords": {
+          "action": "'store_true'"
+        },
+        "line": 1106
+      }
+    ]
+  }
+}

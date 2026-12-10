@@ -1,0 +1,92 @@
+experiment: Inverted_Flag
+data_path: Inverted_Flag/data/train_dt0.2.npy
+target_dims:
+- dx
+- dy
+- dz
+- '3'
+probe_by_dim:
+  dx: null
+  dy: null
+  dz: null
+  '3': null
+dt: 0.2
+data_split:
+  protocol: first_80_percent_development_common_high_resolution_test
+  train_and_selection_ratio: 0.8
+  test_ratio: 0.19999999999999996
+  development_split_index: 60
+  development_points_per_trajectory: 60
+  test_split_index_in_reference: 361
+  test_points_per_trajectory: 90
+  test_source: Inverted_Flag/data/reference_trajectory.npy
+  test_dt: 0.03333333333333333
+  test_trajectory_indices:
+  - 0
+  test_standardize_mean: null
+  test_standardize_std: null
+  separate_validation_set: false
+  test_used_for_selection: false
+test_derivative_nmse: 0.029675131120920028
+success: false
+all_dimensions_train_time_cost_seconds: 3035.7429320812225
+dimensions:
+- target_dim: dx
+  probe: null
+  success: false
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: 0.02441*x0 + 0.989927*x1 - 0.038898*x2 - 0.011555*x3 + 0.002391
+  reward: 0.9820168632865337
+  loss: 6.608596595469862e-05
+  complexity: 8
+  selected_operators_time_cost_seconds: 925.7336912155151
+  all_operators_time_cost_seconds: 925.7336912155151
+- target_dim: dy
+  probe: null
+  success: false
+  operators: *id001
+  expression: -1.522209*x0 - 0.021076*x1 + 0.286312*x2 + 0.590183*x3 + 0.001771
+  reward: 0.8367756700850068
+  loss: 0.03353029489517212
+  complexity: 8
+  selected_operators_time_cost_seconds: 856.9947395324707
+  all_operators_time_cost_seconds: 856.9947395324707
+- target_dim: dz
+  probe: null
+  success: false
+  operators: *id001
+  expression: -0.00309*x0 + 0.000788*x1 + 0.103731*x2 + 0.965539*x3 - 0.010106
+  reward: 0.9811320655262599
+  loss: 8.169397187884897e-05
+  complexity: 8
+  selected_operators_time_cost_seconds: 621.380012512207
+  all_operators_time_cost_seconds: 621.380012512207
+- target_dim: '3'
+  probe: null
+  success: false
+  operators: *id001
+  expression: 0.023306*x0 - 0.044255*x1 - 5.91896*x2 - 0.073764*x3 + 0.597947
+  reward: 0.8967960403588224
+  loss: 0.010801432654261589
+  complexity: 8
+  selected_operators_time_cost_seconds: 631.6344888210297
+  all_operators_time_cost_seconds: 631.6344888210297
+hyperparameters:
+  n_inputs: 4
+  use_constant: true
+  n_down_sample: 3000
+  topk: 10
+  threshold: 1.0e-20
+  seed: 0

@@ -1,0 +1,44 @@
+--- original/wsindy_for_handi.py
++++ repaired/wsindy_for_handi.py
+@@ -1,4 +1,5 @@
+ import random
++import inspect
+ import os, json, argparse, time, warnings
+ import re
+ from itertools import product
+@@ -9,7 +10,6 @@
+ import pysindy as ps
+ from pysindy.feature_library import CustomLibrary, PolynomialLibrary
+ from pysindy.optimizers import SR3
+-from pysindy.utils.axes import AxesWarning
+ from tqdm import tqdm
+ 
+ # A one-dimensional ODE time grid is valid for WeakPDELibrary.  Some PySINDy
+@@ -175,11 +175,11 @@
+         normalize_columns=True,
+         verbose=False,
+     )
+-    model = ps.SINDy(
+-        optimizer=optimizer,
+-        feature_library=weak_lib,
+-        discrete_time=False,
+-    )
++    # PySINDy 2.1 uses SINDy for continuous time and removed this keyword.
++    model_kwargs = {"optimizer": optimizer, "feature_library": weak_lib}
++    if "discrete_time" in inspect.signature(ps.SINDy).parameters:
++        model_kwargs["discrete_time"] = False
++    model = ps.SINDy(**model_kwargs)
+     return model
+ 
+ def _coeff_and_names_from_model(model, state_dim):
+--- original/regressor.py
++++ repaired/regressor.py
+@@ -266,7 +266,7 @@
+         expr_num = expr_num.replace(op, "C*{}".format(op))
+     for variable in variables:
+         expr_num = re.sub(
+-            r"(?<![a-zA-Z]){}(?![a-zA-Z])".format(variable),
++            r"(?<![a-zA-Z0-9_]){}(?![a-zA-Z0-9_])".format(re.escape(variable)),
+             r"(C*{})".format(variable),
+             expr_num,
+         )

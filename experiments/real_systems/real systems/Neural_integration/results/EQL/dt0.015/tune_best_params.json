@@ -1,0 +1,71 @@
+{
+  "experiment": "Neural Integration",
+  "method": "EQL-L0-rollout-MSE-complexity",
+  "data": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Neural_integration/data/train_dt0.015.npy",
+  "dt": 0.015,
+  "seed": 42,
+  "data_split": {
+    "protocol": "chronological_train_validation_same_80_untouched_test_20",
+    "train_and_selection_ratio": 0.8,
+    "test_ratio": 0.2,
+    "separate_validation_set": false,
+    "test_used_for_selection": false,
+    "development_split_index": 32,
+    "development_shape": [
+      2,
+      32,
+      3
+    ],
+    "test_split_index_in_reference": 48,
+    "test_shape": [
+      2,
+      12,
+      3
+    ],
+    "test_source": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Neural_integration/data/train_dt0.01.npy",
+    "test_dt": 0.01,
+    "test_trajectory_indices": [
+      0,
+      1
+    ]
+  },
+  "validation_is_training": true,
+  "test_rollout_mse": 0.34621663120647156,
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "selected_hyperparameters": {
+    "n_iter": 10000,
+    "reg": 0.01,
+    "n_layers": 1,
+    "functions": "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+  },
+  "selection_validation_state_mse": 0.8999548989129417,
+  "selection_fitness": 0.5374641392966595,
+  "best_mse": 0.8999548989129417,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 439,
+  "best_fitness": 0.5374641392966595,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.005,
+  "rollout_substeps_per_observation": 3,
+  "refit_time_seconds": 75.82258990994887,
+  "total_elapsed_seconds": 1891.2272031509783,
+  "hyperparameter_grid": {
+    "n_iter": [
+      10000
+    ],
+    "reg": [
+      0.0001,
+      0.001,
+      0.01,
+      0.05
+    ],
+    "n_layers": [
+      1,
+      2
+    ],
+    "functions": [
+      "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log",
+      "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+    ]
+  }
+}

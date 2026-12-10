@@ -1,0 +1,53 @@
+experiment: duffing_pse
+data_path: /home/data4/yry/SEEK/dataset_20260716/duffing/duff_traj300_N10_dt40.npy
+target_dims:
+- dx
+- dy
+probe_by_dim:
+  dx: x1
+  dy: -0.5*x1+5*x0-x0**3
+dt: 0.4
+success: false
+all_dimensions_train_time_cost_seconds: 1256.4891226291656
+dimensions:
+- target_dim: dx
+  probe: x1
+  success: false
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: 11.203149*x0 - 0.364517*x0**3.0 + 0.861803*x1 - 29.361527*tanh(0.393917*x0)
+    - 0.00416
+  reward: 0.578878376771351
+  loss: 0.2661515474319458
+  complexity: 13
+  selected_operators_time_cost_seconds: 628.6081275939941
+  all_operators_time_cost_seconds: 628.6081275939941
+- target_dim: dy
+  probe: -0.5*x1+5*x0-x0**3
+  success: false
+  operators: *id001
+  expression: 0.511503502335*x0*x1 + 4.330824*x0 - 0.739039*x0**3.0 - 0.448881*x1
+    - 0.075775
+  reward: 0.2658389568149251
+  loss: 4.9963908195495605
+  complexity: 15
+  selected_operators_time_cost_seconds: 627.8809950351715
+  all_operators_time_cost_seconds: 627.8809950351715
+hyperparameters:
+  n_inputs: 4
+  use_constant: true
+  n_down_sample: 2000
+  topk: 10
+  threshold: 0.01
+  seed: 11

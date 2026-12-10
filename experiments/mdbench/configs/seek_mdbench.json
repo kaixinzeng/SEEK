@@ -1,0 +1,23 @@
+{
+  "method": "SEEK",
+  "engine": "reproduction/source/seek_engine.py",
+  "adapter": "reproduction/source/mdbench/algorithms/ode/seek/regressor.py",
+  "random_seed": 11,
+  "validation_fraction": 0.25,
+  "max_windows": 16,
+  "window_length": 48,
+  "max_active_per_dim": 9,
+  "n_jobs": 4,
+  "timeout_seconds_per_case": 1800,
+  "dataset_conditions": ["Clean", "40", "30", "20", "10"],
+  "outer_protocol": {
+    "train": "first floor(0.8*N) samples",
+    "test": "last floor(0.2*N) samples",
+    "test_target": "archived clean true derivative du"
+  },
+  "notes": [
+    "All 315 runs use the same SEEK configuration.",
+    "Noise is already materialized in the supplied NPZ inputs.",
+    "The archived result field hyperparameters is null because MDBench did not run an external hyperparameter grid for SEEK; the effective fixed values are listed here."
+  ]
+}

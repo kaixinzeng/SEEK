@@ -1,0 +1,51 @@
+experiment: fixed_pse
+data_path: /home/data4/yry/SEEK/dataset_20260716/fixed_point/fixed_point_traj30_N15_dt20.npy
+target_dims:
+- dx
+- dy
+probe_by_dim:
+  dx: -3*x1-x0**3-x0*x1**2
+  dy: 3*x0-x1**3-x0**2*x1
+dt: 0.2
+success: true
+all_dimensions_train_time_cost_seconds: 21.766740798950195
+dimensions:
+- target_dim: dx
+  probe: -3*x1-x0**3-x0*x1**2
+  success: true
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: -1.165976*x0*x1**2.0 - 0.961709*x0**3.0 - 2.905481*x1 + 0.003462
+  reward: 0.8477366206585216
+  loss: 0.0031529844272881746
+  complexity: 11
+  selected_operators_time_cost_seconds: 9.108901500701904
+  all_operators_time_cost_seconds: 9.108901500701904
+- target_dim: dy
+  probe: 3*x0-x1**3-x0**2*x1
+  success: true
+  operators: *id001
+  expression: 2.913128*x0 - 0.441079*x1 - 0.012543
+  reward: 0.8576329588076734
+  loss: 0.023820824921131134
+  complexity: 4
+  selected_operators_time_cost_seconds: 12.657839298248291
+  all_operators_time_cost_seconds: 12.657839298248291
+hyperparameters:
+  n_inputs: 4
+  use_constant: true
+  n_down_sample: 300
+  topk: 10
+  threshold: 0.01
+  seed: 16

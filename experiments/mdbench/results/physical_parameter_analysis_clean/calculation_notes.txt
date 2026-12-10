@@ -1,0 +1,114 @@
+MDBench clean physical-parameter comparison
+
+Data and conditions
+By default, estimates are read from results/mdbench_combined.csv,
+filtered to snr=Clean and the four selected systems. SEEK is the method identifier throughout the supplied archive.
+The source and derived method labels both use SEEK.
+Truth is obtained from eq and consts in scripts/strogatz_ode.py. Actual inputs,
+SHA-256 checksums and runtime versions are recorded in extraction_audit.json.
+There is one archived system-condition result per method, not repeated runs.
+
+References
+Autocatalysis: dx/dt = k_e*x - k_minus1*x^2; k_e=2.1, k_minus1=0.5.
+Language: dx/dt = c_0 - (c_0+c_1)*x; c_0=0.32, c_1=0.28.
+SIR: dS/dt = -k*S*I, dI/dt = k*S*I-gamma*I; k=0.4, gamma=0.314.
+Glycolytic: dx/dt=-x+a*y+x^2*y, dy/dt=b-a*x-x^2*y; a=2.4, b=0.07.
+The glycolytic reference is used exactly as archived, including -a*x in eq. 2.
+Physical meanings follow the equations; the SIR and language const_description
+strings contain reversed parameter descriptions. No units are invented.
+
+Extraction protocol
+Variable aliases u0/x_0/x0 and u1/x_1/x1 are normalized. Decimal strings are
+parsed as exact rationals before algebra and relative-error computation.
+Relative error (%) = 100*abs(estimate-truth)/abs(truth).
+Compare a target coefficient even when other terms are missing or spurious.
+Expand products and collect explicit polynomial monomials algebraically.
+Separate non-polynomial additive terms as a recorded residual. Do not expand
+nonlinear functions in a series and do not divide non-polynomial rational terms
+into a polynomial quotient. This reads the explicit polynomial component of the
+archived expression; it is not a local or fitted approximation of the model.
+For language, derive c_0=A and c_1=-B-A from the explicit affine component A+B*x.
+For example, -2.42*x+sin(x)+0.159 has explicit coefficients -2.42 and 0.159,
+while sin(x) alone has no explicit linear or constant coefficient. The residual
+is retained in the audit and can affect the dynamics; a small explicit-target
+coefficient error does not prove physical parameter identifiability of the full
+model. Non-polynomial terms and missing/spurious polynomial terms are not fitted
+away. No Taylor expansion, local linearization, projection or refitting is used.
+Absent target terms are NR, not zero estimates or 100% error. Negative extracted
+coefficients remain in the comparison, with their signs recorded in the table.
+
+Shared parameters
+k and a appear in both equations. Use the arithmetic mean of their two signed
+coefficient estimates as the parameter estimate, then calculate its relative
+error. Do not average absolute errors. Both occurrences must be extractable;
+if either is missing, report NR for the combined parameter, never substitute 0
+or average only the available occurrence. The comparison has 72 method-parameter
+records. The 90 original coefficient occurrences are retained separately for audit.
+For k these are the S and I state equations; for a these are the x and y state
+equations. Each method has one bar per physical parameter.
+The two quantities of each system form one labeled panel, with two stacked axes.
+The standalone figure uses panels a-d; the combined Figure 4 uses panels d-g.
+Each system's two quantity plots share the method labels along the bottom.
+Figure width matches the manuscript's 31-pica text block. Use width=\linewidth
+in LaTeX. Use a restrained hierarchy of 6.2-7 pt headings and axis titles,
+5.4 pt parameter-axis ticks, 4.8 pt method labels and 4.5 pt numerical annotations.
+Values read vertically and NR horizontally; method labels are inclined. The
+upper and lower groups are separated by a clear band of whitespace. Figure text is intentionally
+smaller than the caption, with proportions matched to the manuscript.
+
+Interpretation
+NR means Target structure not recovered (target structure not recovered): there is no explicit
+target coefficient occurrence under this extraction protocol. NR is placed just
+above the x axis at the corresponding empty bar slot and is not assigned an error.
+Its vertical placement is only a layout choice. Extracted parameters do not establish full
+equation recovery. equation_support_matches and full_system_support_matches
+in the data describe exact functional support only, not coefficient accuracy.
+No uncertainty bars are inferred from these single archived outcomes.
+
+Complete recovery panel
+Figure 4a reads the clean recovery table passed by --recovery-table. Baseline
+decisions retain the original MDBench Tables A5/A6 provenance; SEEK decisions
+come from the supplied equation recovery audit. Columns are sorted by state
+dimension and system ID, with one column for each of the 63 systems. Method
+colors match the parameter panels. The per-system binary matrix, method totals
+and input hashes are exported separately. No recovery decision is inferred from
+the NMSE boxplots and no baseline is retrained.
+
+Performance panels b-c
+Replot the archived derivative-NMSE and expression-complexity distributions
+in the supplied mdbench_performance.pdf vertical layout: methods on the horizontal
+axis, five boxes per method, NMSE on the left and complexity on the right.
+Preserve the supplied method order, with SEEK last. Upper-panel colors continue to encode SNR, using a sequential blue palette
+coordinated with the SEEK blue below. The lower colors continue to encode methods.
+Use Clean, 40, 30, 20 and 10 dB. Match the supplied performance figure by using
+records with both finite NMSE and finite complexity in both panels. Counts of
+individually finite values and records retained for plotting are exported separately.
+Box quartiles and 1.5-IQR whiskers are computed on the raw metric values, as in
+the original; the display axes are logarithmic. All outliers are displayed.
+There are no duplicate method-dataset-condition records or nonpositive finite
+metrics in the archived CSV. Counts and box statistics are exported for audit. The new upper-panel reference
+is SEEK_MDBench_HSPC_tex_package_final_20261104/figures/mdbench_performance.pdf;
+only its layout and style are needed, so rebuilding does not require that PDF.
+
+Colors
+SEEK, SINDy, PySR and EQL retain the canonical-system manuscript colors,
+with color constants included directly in this script. Additional MDBench baselines
+receive distinct supplementary colors. PSE retains its reserved #D06569 color,
+but is not included because it is not in the current MDBench comparison.
+
+Files
+mdbench_physical_parameter_errors_clean.pdf: vector figure for manuscript use.
+mdbench_physical_parameter_errors_clean.png: high-resolution figure.
+mdbench_physical_parameter_errors_clean.svg: editable vector figure.
+relative_error_comparison.csv: compact method-by-coefficient comparison.
+complete_recovery_matrix.csv: 63 system rows and nine method recovery flags.
+complete_recovery_counts.csv: method totals with literature/audit source labels.
+figure4_audit.json: panel mapping, recovery totals and input/script hashes.
+parameter_estimates_and_errors.csv: estimates, truth, errors and source evidence.
+parameter_coefficient_occurrences.csv: the 90 original equation-specific coefficients.
+extraction_audit.json: original equations, full extraction records and source hashes.
+figure_caption.tex: suggested English caption and exact extraction caveat.
+mdbench_performance_SEEK_combined.pdf/png/svg: performance panels above parameter errors.
+performance_box_statistics.csv: metric-specific finite counts, quartiles and whiskers.
+combined_figure_caption.tex: caption for the complete figure.
+scripts/plot_mdbench_performance_combined.py: analysis and figure source.

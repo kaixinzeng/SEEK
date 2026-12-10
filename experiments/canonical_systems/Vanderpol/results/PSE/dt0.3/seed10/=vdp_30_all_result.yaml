@@ -1,0 +1,51 @@
+experiment: vdp_pse
+data_path: /home/data4/yry/SEEK/dataset_20260716/vanderpol/vdp_traj60_N30_dt30.npy
+target_dims:
+- dx
+- dy
+probe_by_dim:
+  dx: x1
+  dy: x1-x0**2*x1-x0
+dt: 0.3
+success: false
+all_dimensions_train_time_cost_seconds: 655.2872519493103
+dimensions:
+- target_dim: dx
+  probe: x1
+  success: true
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: -0.001636*x0 + 0.968155*x1 - 0.001567
+  reward: 0.8972963737914419
+  loss: 0.010673862881958485
+  complexity: 4
+  selected_operators_time_cost_seconds: 34.92288517951965
+  all_operators_time_cost_seconds: 34.92288517951965
+- target_dim: dy
+  probe: x1-x0**2*x1-x0
+  success: false
+  operators: *id001
+  expression: -0.952713*x0 + 3.858026*x1*cos(0.698182*x0) - 2.998631*x1 - 0.005626
+  reward: 0.6545166795719755
+  loss: 0.1353783905506134
+  complexity: 11
+  selected_operators_time_cost_seconds: 620.3643667697906
+  all_operators_time_cost_seconds: 620.3643667697906
+hyperparameters:
+  n_inputs: 4
+  use_constant: true
+  n_down_sample: 1200
+  topk: 10
+  threshold: 0.01
+  seed: 10

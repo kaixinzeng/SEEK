@@ -1,0 +1,82 @@
+Neural_integration/data/train_dt0.015.npy
+target_dims:
+- dx
+- dy
+- dz
+probe_by_dim:
+  dx: null
+  dy: null
+  dz: null
+dt: 0.015
+data_split:
+  protocol: first_80_percent_development_common_high_resolution_test
+  train_and_selection_ratio: 0.8
+  test_ratio: 0.19999999999999996
+  development_split_index: 32
+  development_points_per_trajectory: 32
+  test_split_index_in_reference: 48
+  test_points_per_trajectory: 12
+  test_source: /home/user/kq/shijie/github_repos/real-world-examples/Neural_integration/data/train_dt0.01.npy
+  test_dt: 0.01
+  test_trajectory_indices:
+  - 0
+  - 1
+  test_standardize_mean: null
+  test_standardize_std: null
+  separate_validation_set: false
+  test_used_for_selection: false
+test_derivative_nmse: 1.0516666137964767
+success: false
+all_dimensions_train_time_cost_seconds: 1207.9119930267334
+dimensions:
+- target_dim: dx
+  probe: null
+  success: false
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: -23.793256*x0 + 20.692217*x2 + (-7.902552333405*x1 - 108.070390449885*Abs(sin(0.224986*x1))
+    + 7.42391854089)*cos(0.182703*x2 + 79.537766*tanh(0.557871*x2) - 0.032327) - 7.423103
+  reward: 0.12053431344333787
+  loss: 27.682830810546875
+  complexity: 28
+  selected_operators_time_cost_seconds: 605.4239642620087
+  all_operators_time_cost_seconds: 605.4239642620087
+- target_dim: dy
+  probe: null
+  success: false
+  operators: *id001
+  expression: 1.207408*x1**2.0/((0.666044974430241*x0/x1 - tanh(0.992386*x0) + 0.111895744672475)*cos(1.006146*x0))
+    - 3.185964
+  reward: 0.05280337029482525
+  loss: 188.52731323242188
+  complexity: 25
+  selected_operators_time_cost_seconds: 602.3656394481659
+  all_operators_time_cost_seconds: 602.3656394481659
+- target_dim: dz
+  probe: null
+  success: true
+  operators: *id001
+  expression: '0.0'
+  reward: 1.0
+  loss: 0.0
+  complexity: 0
+  selected_operators_time_cost_seconds: 0.12238931655883789
+  all_operators_time_cost_seconds: 0.12238931655883789
+hyperparameters:
+  n_inputs: 3
+  use_constant: true
+  n_down_sample: 3000
+  topk: 10
+  threshold: 1.0e-20
+  seed: 0

@@ -1,0 +1,819 @@
+{
+  "enabled": true,
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "inner_equation_rule": "minimum PySR training loss; complexity breaks ties",
+  "complexity_definition": "sum of SymPy RHS preorder nodes",
+  "rollout_integrator": "RK4",
+  "observation_dt": 0.4,
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 40,
+  "data_split": {
+    "protocol": "random_trajectory_level",
+    "n_trajectories": 30,
+    "n_train_trajectories": 21,
+    "n_validation_trajectories": 9,
+    "train_indices": [
+      18,
+      2,
+      8,
+      21,
+      4,
+      14,
+      12,
+      26,
+      23,
+      24,
+      11,
+      1,
+      16,
+      25,
+      15,
+      13,
+      29,
+      20,
+      3,
+      9,
+      10
+    ],
+    "validation_indices": [
+      0,
+      28,
+      27,
+      6,
+      17,
+      19,
+      7,
+      5,
+      22
+    ]
+  },
+  "selected_hyperparameters": {
+    "niterations": 30,
+    "populations": 10,
+    "maxsize": 30,
+    "binary_operators": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ]
+  },
+  "candidates": [
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10283529346187692,
+      "complexity": 59,
+      "fitness": 0.9812068743090757,
+      "selection_metric_value": 0.9812068743090757,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 109.22367800702341,
+        "start_rss_bytes": 94359552,
+        "end_rss_bytes": 1075531776,
+        "rss_delta_bytes": 981172224,
+        "process_peak_rss_bytes": 1056350208,
+        "start_rss_mib": 89.98828125,
+        "end_rss_mib": 1025.70703125,
+        "rss_delta_mib": 935.71875,
+        "process_peak_rss_mib": 1007.4140625
+      },
+      "trial_duration_seconds": 215.98294113995507,
+      "equation": "x1_t = -1.2803632*1.7554864*x1*x1*x1*x1*x1 + x2*(-x1*x2 - x2*sin(x2) - 2.3484924)\nx2_t = x1 + (x1 + x2*x2*(-exp(x1) + exp(x2*(-1.8642938)))*0.29752925)*(exp(-x1*(x2 + 0.48585168) - 0.11874746) + 0.59004384) - 1*(-0.026628936)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.08693244695408686,
+      "complexity": 48,
+      "fitness": 0.9986831634560501,
+      "selection_metric_value": 0.9986831634560501,
+      "on_complexity_front": true,
+      "fit_resources": {
+        "duration_seconds": 48.341219465015456,
+        "start_rss_bytes": 1076256768,
+        "end_rss_bytes": 1069658112,
+        "rss_delta_bytes": -6598656,
+        "process_peak_rss_bytes": 1079418880,
+        "start_rss_mib": 1026.3984375,
+        "end_rss_mib": 1020.10546875,
+        "rss_delta_mib": -6.29296875,
+        "process_peak_rss_mib": 1029.4140625
+      },
+      "trial_duration_seconds": 125.48410626401892,
+      "equation": "x1_t = -2.837213*x1*x1*x1*sin(x1*x1) + x2/(-0.28369138) + sin(x1*x2*x2/(-1.0135566) + x2) + 0.0074639493\nx2_t = -x1*x1*x2 + x1 - 1.5345176*(-x1 + x2*x2*x2)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.107965449571584,
+      "complexity": 99,
+      "fitness": 0.9635123106479678,
+      "selection_metric_value": 0.9635123106479678,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 52.83219624799676,
+        "start_rss_bytes": 1073553408,
+        "end_rss_bytes": 1095831552,
+        "rss_delta_bytes": 22278144,
+        "process_peak_rss_bytes": 1079926784,
+        "start_rss_mib": 1023.8203125,
+        "end_rss_mib": 1045.06640625,
+        "rss_delta_mib": 21.24609375,
+        "process_peak_rss_mib": 1029.8984375
+      },
+      "trial_duration_seconds": 217.88766951300204,
+      "equation": "x1_t = (-x1*x1*(x2 - (-x1 + x2))*(-x1*sin(x1) + x2*(x2 - 1.1998906)*(-(-2.646924)*x2*(x2*sin(x2) - (-x1 + x2))*sin(x1*(-x1*x1 + x2)) + x2)) + x2)*(-2.584314)\nx2_t = 2.6405122*(x1 - 1*(-0.13912721)) - ((x2*x2 + exp(x1*x1))*(sin(x2*x2*x2) + sin(-0.06542206)*sin(x1 + exp(x1 - x2 + 0.8568276))) + 0.38357928)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.1185151226591206,
+      "complexity": 80,
+      "fitness": 0.9610744540454931,
+      "selection_metric_value": 0.9610744540454931,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 58.70549388899235,
+        "start_rss_bytes": 1096019968,
+        "end_rss_bytes": 1103417344,
+        "rss_delta_bytes": 7397376,
+        "process_peak_rss_bytes": 1088942080,
+        "start_rss_mib": 1045.24609375,
+        "end_rss_mib": 1052.30078125,
+        "rss_delta_mib": 7.0546875,
+        "process_peak_rss_mib": 1038.49609375
+      },
+      "trial_duration_seconds": 211.35818437102716,
+      "equation": "x1_t = -x2 - (1.1477087 - (-0.7767548)*x2*((x1 + x2)*(x2*x2 + 0.6780922) - 1*0.10267789))*sin(x2) + (x1*exp(x1*(x1 + x1*1.3460227)) - x1 + x2)*(-0.26453975)\nx2_t = x1*(sin(exp(-0.76561487)) + 2.0215185) - 0.06777178*x2*(-0.3513707*exp(x2) + exp(x1*x1))/exp(x2*3.8698726*sin(-1.1353642/x2))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.09299702919164378,
+      "complexity": 65,
+      "fitness": 0.9871683053905757,
+      "selection_metric_value": 0.9871683053905757,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 61.481109356042,
+        "start_rss_bytes": 1103732736,
+        "end_rss_bytes": 1109954560,
+        "rss_delta_bytes": 6221824,
+        "process_peak_rss_bytes": 1094991872,
+        "start_rss_mib": 1052.6015625,
+        "end_rss_mib": 1058.53515625,
+        "rss_delta_mib": 5.93359375,
+        "process_peak_rss_mib": 1044.265625
+      },
+      "trial_duration_seconds": 188.05464097601362,
+      "equation": "x1_t = (-x1*x1*(x1 - (-1.0567719)*x2*(x1 - x2*exp(x2*(-2.314415)))) + x2*(-exp(x1*x2) - 1.5605488))*0.99429864\nx2_t = x1 + x1*1.5283978 - (x1*x1 + x2*(x2 - 1*0.41484717))*(x2*x2*x2 + sin(x2 + 0.3305652*0.9844036))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.10710034411504087,
+      "complexity": 58,
+      "fitness": 0.9780868473860558,
+      "selection_metric_value": 0.9780868473860558,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 80.08483024395537,
+        "start_rss_bytes": 1110310912,
+        "end_rss_bytes": 1119784960,
+        "rss_delta_bytes": 9474048,
+        "process_peak_rss_bytes": 1107136512,
+        "start_rss_mib": 1058.875,
+        "end_rss_mib": 1067.91015625,
+        "rss_delta_mib": 9.03515625,
+        "process_peak_rss_mib": 1055.84765625
+      },
+      "trial_duration_seconds": 192.12809528497746,
+      "equation": "x1_t = -(-x2*x2*(-x1 - sin(x2) + 0.16210736) + 2.3344822*x1*(x1*x1*x1*x1*x1 + x2)/x1) - 0.010759539\nx2_t = x1/0.39712548 - (x2 + 0.27544424)*(x1*x1*1.198839 - (-1.7526064)*x2*(x2 - 0.4010257))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.1003959652480392,
+      "complexity": 90,
+      "fitness": 0.972526598001558,
+      "selection_metric_value": 0.972526598001558,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 89.41715405200375,
+        "start_rss_bytes": 1120149504,
+        "end_rss_bytes": 1134788608,
+        "rss_delta_bytes": 14639104,
+        "process_peak_rss_bytes": 1121398784,
+        "start_rss_mib": 1068.2578125,
+        "end_rss_mib": 1082.21875,
+        "rss_delta_mib": 13.9609375,
+        "process_peak_rss_mib": 1069.44921875
+      },
+      "trial_duration_seconds": 257.6085893260315,
+      "equation": "x1_t = (-x1*x1*x1 + x2*(-(-0.21301445)*x2*x2*(x2*(exp(0.9831535 + (-(-2.604251)*x1 + x2)*(-0.7786403)) - 1*3.3735802) - exp(x1 + x1)) - 1.8414485))*1.3410172\nx2_t = (-x1*x1*(x2 + 0.3011738) + x1 + x1 + x2*x2*(x2*(x2 - 0.34758306) - (x2 + 0.49782595)) + (x2*(-1.4982251) - 0.24376582)*(-x1*(x1 - x2) + x2 + 0.9579019)*(-0.12521839))*1.238106",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 30,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.12501045244505501,
+      "complexity": 105,
+      "fitness": 0.9480361666802831,
+      "selection_metric_value": 0.9480361666802831,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 93.47517024795525,
+        "start_rss_bytes": 1134788608,
+        "end_rss_bytes": 1131962368,
+        "rss_delta_bytes": -2826240,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1082.21875,
+        "end_rss_mib": 1079.5234375,
+        "rss_delta_mib": -2.6953125,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 275.2905826710048,
+      "equation": "x1_t = x1*0.32396775*(-x1*x1/0.16690403 - 1*(-0.77967405) + 3.5426583*(x2 + 0.27036837/x1)/((0.9650502 - x1*x2)*(-1*2.1658664 - 2.8843362/x2)*exp(-0.36803192)))/0.94717985 - 1.2454778*x2 - x2\nx2_t = -x1 + (x1*exp((x2 - 1*(-0.23868622))*x1*(-0.3848627)) - x2*x2*(x2*(x2 - 1*3.1856303) + 0.18780039)*sin(-0.14336078))/0.2837561 + sin(x2/4.442764) - 1*(-0.008675392)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10282586791574999,
+      "complexity": 49,
+      "fitness": 0.9850319191586168,
+      "selection_metric_value": 0.9850319191586168,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 68.75121447403217,
+        "start_rss_bytes": 1132044288,
+        "end_rss_bytes": 1114783744,
+        "rss_delta_bytes": -17260544,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1079.6015625,
+        "end_rss_mib": 1063.140625,
+        "rss_delta_mib": -16.4609375,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 150.80481565999798,
+      "equation": "x1_t = (x1*(x2*x1*x1*(-3.0630846) + 0.28885594) - 2.5192475)*(-(-0.42940378)*x1*x1*x1 + x2)\nx2_t = -x1*x1*(x2 + 0.2407014) + x1*0.519249 + x1 + x1 - x2*x2*(x2 + x2 - 1*0.19002445) + x2*0.22548987",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.10648980014087915,
+      "complexity": 44,
+      "fitness": 0.9840107756059329,
+      "selection_metric_value": 0.9840107756059329,
+      "on_complexity_front": true,
+      "fit_resources": {
+        "duration_seconds": 57.48551586997928,
+        "start_rss_bytes": 1114951680,
+        "end_rss_bytes": 1121898496,
+        "rss_delta_bytes": 6946816,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1063.30078125,
+        "end_rss_mib": 1069.92578125,
+        "rss_delta_mib": 6.625,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 130.6713260859833,
+      "equation": "x1_t = ((x1 + x2)*(-1.7622236) - sin(x1*(-1.9101717)))*(x1*x2 + 1.4530926)\nx2_t = (x1 + x2*(-x2*exp(x1*(x1 + sin(x1))) + x2*x2*x2*1.8896774*x2)*x2*0.35219565)*2.506193",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10314627470694014,
+      "complexity": 93,
+      "fitness": 0.9693116086661553,
+      "selection_metric_value": 0.9693116086661553,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 70.32776226900751,
+        "start_rss_bytes": 1122037760,
+        "end_rss_bytes": 1126752256,
+        "rss_delta_bytes": 4714496,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1070.05859375,
+        "end_rss_mib": 1074.5546875,
+        "rss_delta_mib": 4.49609375,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 215.97348984499695,
+      "equation": "x1_t = 0.837105337631247*(-3.031661*x2 - (0.08098929 - x1)*(-x1*(2*x1 - x2*(1.5027391 - sin(x2))*(-x1 + x2*(0.44722253 - x2)*(1.5213708 - x2) + 0.26343277)) + 0.13503431))*sqrt(exp(0.47878513*x1*x2))\nx2_t = x1 + (x1 - (x2 + exp(-1.4495473)*0.8459994)*(x1*x1 + (x2 - 0.46076512)*(x2*(x2*(x2 - 0.46076512) + exp(-1.4495473)) + exp(-1.4495473)*0.8459994)))*1.5355444",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.10974307211971139,
+      "complexity": 90,
+      "fitness": 0.9648722927729795,
+      "selection_metric_value": 0.9648722927729795,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 72.86643630400067,
+        "start_rss_bytes": 1126821888,
+        "end_rss_bytes": 1128062976,
+        "rss_delta_bytes": 1241088,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1074.62109375,
+        "end_rss_mib": 1075.8046875,
+        "rss_delta_mib": 1.18359375,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 205.8413311750046,
+      "equation": "x1_t = (x1*x1*x1*x1*x1 + x2)*(-(x1*(x2*(-(-(-1.8607287)*x1 - 0.5757844) + sin(x1*(-2.3498735)))*x2*(x2 - x1/x1)*(-2.044915)*x2 + x2) + 3.0357761) - 0.9386621)/1.5647736\nx2_t = x1*2.497178 - 0.83590716*x2*(x1*(x1 - 0.16197644) + x2*x2*(-sin(x2) + 0.3102739 + 0.69125986 + (x1*1.3820165*(x1 - 0.069550954) + x2)/x2) - 1*0.22479314)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10037771332559879,
+      "complexity": 63,
+      "fitness": 0.981757743895896,
+      "selection_metric_value": 0.981757743895896,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 93.77055074996315,
+        "start_rss_bytes": 1128062976,
+        "end_rss_bytes": 1122017280,
+        "rss_delta_bytes": -6045696,
+        "process_peak_rss_bytes": 1124544512,
+        "start_rss_mib": 1075.8046875,
+        "end_rss_mib": 1070.0390625,
+        "rss_delta_mib": -5.765625,
+        "process_peak_rss_mib": 1072.44921875
+      },
+      "trial_duration_seconds": 199.53501125401817,
+      "equation": "x1_t = -x2 + (x1*(x1 - 1*0.115429096)*(x1 + (x1 + x2*3.8636098*(-x2*x2 + x2))*0.8207048*x2) + x2)*(-1.5061073)\nx2_t = x1*2.5046713 + x2*x2*(-x2 - 0.030318573)*(-x2*x2*x2 + exp(x1*x1 - 1*0.57197773 + 1.1122575)) + x2*0.16369078",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.08945065566496091,
+      "complexity": 58,
+      "fitness": 0.9927201547010379,
+      "selection_metric_value": 0.9927201547010379,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 92.19496828399133,
+        "start_rss_bytes": 1122021376,
+        "end_rss_bytes": 1139933184,
+        "rss_delta_bytes": 17911808,
+        "process_peak_rss_bytes": 1124986880,
+        "start_rss_mib": 1070.04296875,
+        "end_rss_mib": 1087.125,
+        "rss_delta_mib": 17.08203125,
+        "process_peak_rss_mib": 1072.87109375
+      },
+      "trial_duration_seconds": 174.2244949840242,
+      "equation": "x1_t = -4.0603375*x1*x1*x1*x1*x1*(-x1 + x1 - 1*(-0.6172365)) + x2*(-x2*(x1 - 0.15654163)/exp(x2) - 2.5722191)\nx2_t = x1*2.5247676 + x2*x2*x2*(x1*x1*(-3.0877001) - (1.1386093 - x2*x2*(x2 - 0.10282274)))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10013171333774451,
+      "complexity": 108,
+      "fitness": 0.9672568933627237,
+      "selection_metric_value": 0.9672568933627237,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 122.75322831299854,
+        "start_rss_bytes": 1137422336,
+        "end_rss_bytes": 1140125696,
+        "rss_delta_bytes": 2703360,
+        "process_peak_rss_bytes": 1135083520,
+        "start_rss_mib": 1084.73046875,
+        "end_rss_mib": 1087.30859375,
+        "rss_delta_mib": 2.578125,
+        "process_peak_rss_mib": 1082.5
+      },
+      "trial_duration_seconds": 278.5718890929711,
+      "equation": "x1_t = -x1*exp(x1*x1) + x1 - (x2*x2*x2*(x1 + x2)*(-x1*x2 + x1 + x2 - (-x1 + x1)) - x2*(x1*x2*1.1302459 - 1.7014135*x2*(x1 - 0.05813845) - 2.4630945))\nx2_t = (x1 + x2*(0.057478398 - x2*(x2 - (-x1*(x1*(x2 - 1*(-0.053533327)) - (x1*(0.47762364 - x2) - x1)) + (x2 + 0.47762364)*(x2 + x2)*0.15458527)))*(0.6290259 - 0.18908171*x2))*2.4979765",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 60,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.12519633526456847,
+      "complexity": 102,
+      "fitness": 0.9487833447406275,
+      "selection_metric_value": 0.9487833447406275,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 106.45072127698222,
+        "start_rss_bytes": 1140166656,
+        "end_rss_bytes": 1140899840,
+        "rss_delta_bytes": 733184,
+        "process_peak_rss_bytes": 1137352704,
+        "start_rss_mib": 1087.34765625,
+        "end_rss_mib": 1088.046875,
+        "rss_delta_mib": 0.69921875,
+        "process_peak_rss_mib": 1084.6640625
+      },
+      "trial_duration_seconds": 246.7347073230194,
+      "equation": "x1_t = ((x2 - sin(x2))*(-(x1*exp(x2) + x1 + x1 - (-2.210046)*x1 + x2 - 1*(-0.9300211)) + exp(x1*(-2.6947303) - x2 - sin(x2))) - 1*2.434984)*(x1*x1*x1*x1*(x1 - 1*0.04786283) + x2)\nx2_t = 2.4570572*(x1*x2*sin(x1)*sin(x2*0.09350808/(x1*x1)) - x1*(x2*x2*x2*(x1 + 0.10788739)/(sin(x1*x1) + 0.023830308) + 0.17993233*(x1 - x2)) + x1) + 0.015835112",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.11959124606965829,
+      "complexity": 63,
+      "fitness": 0.9661620053822443,
+      "selection_metric_value": 0.9661620053822443,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 61.36326692003058,
+        "start_rss_bytes": 1140908032,
+        "end_rss_bytes": 1133187072,
+        "rss_delta_bytes": -7720960,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1088.0546875,
+        "end_rss_mib": 1080.69140625,
+        "rss_delta_mib": -7.36328125,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 154.60441397299292,
+      "equation": "x1_t = ((-x1*x2 + x1)*sin(x1)*x2*x2*3.056776 + 2.6116927)*(-x1*x1*x1*x1*x1 + x2*(-0.9608185))\nx2_t = (2.4726467 - x2*(x1 - x2*sin((x1 + exp(x1)*2.2738993)*2.546977)))*(x1 - (x2*sin(x2) - 0.11942653)*sin(x2))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 10,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.08977254886026577,
+      "complexity": 58,
+      "fitness": 0.992449030448661,
+      "selection_metric_value": 0.992449030448661,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 69.53113714698702,
+        "start_rss_bytes": 1133199360,
+        "end_rss_bytes": 1134350336,
+        "rss_delta_bytes": 1150976,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1080.703125,
+        "end_rss_mib": 1081.80078125,
+        "rss_delta_mib": 1.09765625,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 162.1651719849906,
+      "equation": "x1_t = x2*(x1*x1*(-2.008965*x1*(sin(x2/0.50431705 + 0.4666123) + 0.563888/x2) + x2 + sin(-1.600472)) - 2.5197618)\nx2_t = x1/0.39762792 - x2*x2*(-2.8992708*x2 - 0.6157173)*(-x1*x1 - (-0.50329345)*x2 - 0.47111765)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.10390229731469455,
+      "complexity": 84,
+      "fitness": 0.9715819524904603,
+      "selection_metric_value": 0.9715819524904603,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 91.4269278679858,
+        "start_rss_bytes": 1134596096,
+        "end_rss_bytes": 1135755264,
+        "rss_delta_bytes": 1159168,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1082.03515625,
+        "end_rss_mib": 1083.140625,
+        "rss_delta_mib": 1.10546875,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 219.58648144401377,
+      "equation": "x1_t = -x2 + 1.386193*(x1*x1*(x2*(-x1 + x2 - 1.1691444) - (x1 - 0.26713166) - 0.23594663) + (x2 + x2)*sin(x2*(x1 - 3.4587908 - 1*(-0.23172604)) - 1*(-1.7830883))*0.3344175*(x1 + x2)*x2 - x2) - 1*0.028522853\nx2_t = x1*2.5315537 - (x2 - 1*(-0.35697204))*(exp(x1*x1*1.5316262 - sin(x2))*x2*1.6453376 - 1*0.28583673)*sin(x2)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 10,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.10472935065047867,
+      "complexity": 104,
+      "fitness": 0.9646511421673217,
+      "selection_metric_value": 0.9646511421673217,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 82.12556527805282,
+        "start_rss_bytes": 1135837184,
+        "end_rss_bytes": 1139494912,
+        "rss_delta_bytes": 3657728,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1083.21875,
+        "end_rss_mib": 1086.70703125,
+        "rss_delta_mib": 3.48828125,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 215.27578867401462,
+      "equation": "x1_t = x2*(-(x1 - 1*0.37108907)*(x1*x1*exp(x2 - (-x1*x2 - 0.20944884))/sin(x2) + x2*x2*(x2 - exp(x1*x2 - 1*(-0.21956189)))) - 2.468628) - 1*0.042654406\nx2_t = (x1*0.48933792 + x1 + x2*((-sin(x1*x1) - 0.25874653)*x2*(-1.8440638)*(x2*x2*(x2 - x1/x1)*(x2 - sin(-2.2935948/x1)) - x2) - 1*(-1.049551)) - x2)*1.6836753",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.1227965056404015,
+      "complexity": 58,
+      "fitness": 0.9654596950132487,
+      "selection_metric_value": 0.9654596950132487,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 101.98945541499415,
+        "start_rss_bytes": 1140793344,
+        "end_rss_bytes": 1144913920,
+        "rss_delta_bytes": 4120576,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1087.9453125,
+        "end_rss_mib": 1091.875,
+        "rss_delta_mib": 3.9296875,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 191.88330290303566,
+      "equation": "x1_t = (-x2*(x1 - x2*(x1 - (x2*(x1 - 1*0.36215603) - 1*(-0.52460396)))) - 2.3774824)*(x1*x1*x1*x1*sin(x1) + x2)\nx2_t = 2.4749439*x1 - 1.4749439*(x1**2 + x2*(x2 - 0.223599317659914))*sin(1.9687692*x2**3)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 20,
+        "maxsize": 30,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.10651491729069973,
+      "complexity": 67,
+      "fitness": 0.9752721897214314,
+      "selection_metric_value": 0.9752721897214314,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 102.53604913497111,
+        "start_rss_bytes": 1144922112,
+        "end_rss_bytes": 1147592704,
+        "rss_delta_bytes": 2670592,
+        "process_peak_rss_bytes": 1140973568,
+        "start_rss_mib": 1091.8828125,
+        "end_rss_mib": 1094.4296875,
+        "rss_delta_mib": 2.546875,
+        "process_peak_rss_mib": 1088.1171875
+      },
+      "trial_duration_seconds": 196.85471995605621,
+      "equation": "x1_t = -x1*x2*x2 - x1*(x1*(x1 + x2*x2*(-x2*x2 + x2)) - 0.11533646)/0.54177153 + x2/(-0.3956458)\nx2_t = x1 - (-1)*1.496284*x1 - (x2 - 1*(-0.29492736))*(x1*(x1 - 0.09764122) + x2*(x2 + sin(x2) - 1.1245542 - sin(-0.37509194)))",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*"
+        ]
+      },
+      "validation_state_mse": 0.11408622355615936,
+      "complexity": 94,
+      "fitness": 0.9600968211098182,
+      "selection_metric_value": 0.9600968211098182,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 151.78597909299424,
+        "start_rss_bytes": 1147617280,
+        "end_rss_bytes": 1152073728,
+        "rss_delta_bytes": 4456448,
+        "process_peak_rss_bytes": 1143468032,
+        "start_rss_mib": 1094.453125,
+        "end_rss_mib": 1098.703125,
+        "rss_delta_mib": 4.25,
+        "process_peak_rss_mib": 1090.49609375
+      },
+      "trial_duration_seconds": 288.4528364430298,
+      "equation": "x1_t = x2*(-2.5031664) - (x1 + (x2 - 0.6126183)*(x1*0.4529728 - 0.27605787)*((x1 + x2)*(x1*x1*exp(x2) + x2*x2 - 0.1120515) - 1.41114))*(x1*x1*exp(x2) + x2*x2 - 0.1120515)\nx2_t = x1*((0.19690809 - x1)*(exp(x2 - 1*0.087135665) - 0.63268656) + 2.4224675) + (-x2 + exp(-x2 - 0.44267172))*(x2 - 1*(-0.33050838))*((x1*(-x1 - 0.70245963) + x2 + 0.10595151)*(-0.29572615)*x2 + x2)",
+      "error": ""
+    },
+    {
+      "hyperparameters": {
+        "niterations": 100,
+        "populations": 20,
+        "maxsize": 50,
+        "binary_operators": [
+          "+",
+          "-",
+          "*",
+          "/"
+        ]
+      },
+      "validation_state_mse": 0.12634237148895303,
+      "complexity": 81,
+      "fitness": 0.9545271948402341,
+      "selection_metric_value": 0.9545271948402341,
+      "on_complexity_front": false,
+      "fit_resources": {
+        "duration_seconds": 148.8000941000064,
+        "start_rss_bytes": 1152143360,
+        "end_rss_bytes": 1150025728,
+        "rss_delta_bytes": -2117632,
+        "process_peak_rss_bytes": 1147920384,
+        "start_rss_mib": 1098.76953125,
+        "end_rss_mib": 1096.75,
+        "rss_delta_mib": -2.01953125,
+        "process_peak_rss_mib": 1094.7421875
+      },
+      "trial_duration_seconds": 285.6753970019636,
+      "equation": "x1_t = (-1.01395109507022*x1**5 - x2)*(-1.4754298*x1*x2**2*(x1*x2 + 0.19626282)/(-x1*sin(x2) - 1.04468620948834*x1) + 2.43853224150588)\nx2_t = 2.39659021771548*x1 + 1.19829510885774*(-1.1668812*x1*((x2 - 0.412658)*sin(x2 + 0.31391054) + (log(x1 + 1.0221424)*sin(x1) + 0.28297466)*sin(log(x1 + 1.0345562))) - 1.1668812*(x2 - 0.3603325)*log(x2 + 1.1310147))*sin(x2 + 0.294044)",
+      "error": ""
+    }
+  ]
+}

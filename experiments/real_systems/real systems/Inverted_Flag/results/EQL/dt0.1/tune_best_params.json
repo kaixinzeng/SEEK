@@ -1,0 +1,71 @@
+{
+  "experiment": "Inverted Flag",
+  "method": "EQL-L0-rollout-MSE-complexity",
+  "data": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Inverted_Flag/data/train_dt0.1.npy",
+  "dt": 0.1,
+  "seed": 42,
+  "data_split": {
+    "protocol": "chronological_train_validation_same_80_untouched_test_20",
+    "train_and_selection_ratio": 0.8,
+    "test_ratio": 0.2,
+    "separate_validation_set": false,
+    "test_used_for_selection": false,
+    "development_split_index": 121,
+    "development_shape": [
+      1,
+      121,
+      4
+    ],
+    "test_split_index_in_reference": 361,
+    "test_shape": [
+      1,
+      90,
+      4
+    ],
+    "test_source": "/home/data4/fkq/shijie/real_system_benchmark_80_20/Inverted_Flag/data/reference_trajectory.npy",
+    "test_dt": 0.03333333333333333,
+    "test_trajectory_indices": [
+      0
+    ]
+  },
+  "validation_is_training": true,
+  "test_rollout_mse": 0.01877569194993495,
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "selected_hyperparameters": {
+    "n_iter": 10000,
+    "reg": 0.05,
+    "n_layers": 1,
+    "functions": "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log"
+  },
+  "selection_validation_state_mse": 0.022096236853403475,
+  "selection_fitness": 1.070232680150184,
+  "best_mse": 0.022096236853403475,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 17,
+  "best_fitness": 1.070232680150184,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 10,
+  "refit_time_seconds": 81.12164188496536,
+  "total_elapsed_seconds": 6063.562506429007,
+  "hyperparameter_grid": {
+    "n_iter": [
+      10000
+    ],
+    "reg": [
+      0.0001,
+      0.001,
+      0.01,
+      0.05
+    ],
+    "n_layers": [
+      1,
+      2,
+      3
+    ],
+    "functions": [
+      "id;mul;cos;sin;exp;square;sqrt;id;mul;cos;sin;exp;square;sqrt;log",
+      "id;mul;cos;div;sqrt;cos;sin;div;mul;mul;cos;id;log"
+    ]
+  }
+}

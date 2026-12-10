@@ -1,0 +1,52 @@
+experiment: limit_cyc_pse
+data_path: /home/data4/yry/SEEK/dataset_20260716/limit_cyc/limit_cyc_traj30_N30_dt20.npy
+target_dims:
+- dx
+- dy
+probe_by_dim:
+  dx: 3*x1-x0**3-x0*x1**2+x0
+  dy: -3*x0-x0**2*x1-x1**3+x1
+dt: 0.2
+success: true
+all_dimensions_train_time_cost_seconds: 51.222439765930176
+dimensions:
+- target_dim: dx
+  probe: 3*x1-x0**3-x0*x1**2+x0
+  success: true
+  operators: &id001
+  - Add
+  - Sub
+  - Mul
+  - SemiDiv
+  - Identity
+  - Pow2
+  - Pow3
+  - Sin
+  - Cos
+  - Tanh
+  - Abs
+  - Exp
+  expression: -0.799291*x0*x1**2.0 + 0.806817*x0 - 0.812916*x0**3.0 + 2.853751*x1
+    - 0.004047
+  reward: 0.8015764465306232
+  loss: 0.00897642970085144
+  complexity: 13
+  selected_operators_time_cost_seconds: 16.91889262199402
+  all_operators_time_cost_seconds: 16.91889262199402
+- target_dim: dy
+  probe: -3*x0-x0**2*x1-x1**3+x1
+  success: true
+  operators: *id001
+  expression: -2.856739*x0 + 1.041754*x1*cos(1.51935*x0) - 1.02086*x1**3.0 + 0.002051
+  reward: 0.8093778991021356
+  loss: 0.00708828866481781
+  complexity: 13
+  selected_operators_time_cost_seconds: 34.30354714393616
+  all_operators_time_cost_seconds: 34.30354714393616
+hyperparameters:
+  n_inputs: 4
+  use_constant: true
+  n_down_sample: 600
+  topk: 10
+  threshold: 0.01
+  seed: 23

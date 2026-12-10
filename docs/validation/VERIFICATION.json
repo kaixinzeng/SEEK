@@ -1,0 +1,116 @@
+{
+  "version": "1.0.0",
+  "verified_on": "2026-11-29",
+  "environment": {
+    "python": "3.13.5 | packaged by Anaconda, Inc. | (main, Jun 12 2025, 11:23:37) [Clang 14.0.6 ]",
+    "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+    "packages": {
+      "numpy": "2.1.3",
+      "scipy": "1.15.3",
+      "sympy": "1.13.3",
+      "matplotlib": "3.10.0",
+      "pandas": "2.2.3",
+      "psutil": "5.9.0",
+      "threadpoolctl": "3.5.0",
+      "tqdm": "4.67.1"
+    }
+  },
+  "demo": {
+    "training_executed": true,
+    "seed": 0,
+    "training_seconds_wall": 11.847236165776849,
+    "metrics": {
+      "rollout_mse": 6.53705543401545e-12,
+      "derivative_nmse": 4.148018297041216e-13,
+      "n_test_trajectories": 60,
+      "valid_rate": 1.0,
+      "definitions": "MSE: mean squared state rollout error over all 60 test trajectories. Derivative NMSE: mean of per-trajectory sum(error^2)/(sum(true derivative^2)+1e-10). RK4 dt=0.01, horizon=4, max_abs=1000; evaluate exported equations."
+    },
+    "input_and_engine_sha256": {
+      "engine": "38b64aba27d8b8a7316bc968f53490cd497e5d2e0d9692212b70eb7c7278274a",
+      "training_input": "79fa573944537fa67bd20f652c486fd59b435de6da71a3e572390af85f0616cc",
+      "test_states": "5dc1c7b6f3c7ff8652bb7fe0715b89d50f7f421ca45a445390dcbcbba0358928",
+      "test_derivatives": "784c3918818208ef0a2f4f2534b74ea413c65f1d7c3b2358c7ad3affea926fb6"
+    },
+    "command": "python demo.py --output-dir outputs/demo_check"
+  },
+  "paper_replay": {
+    "passed": true,
+    "module_results": [
+      {
+        "module": "overview",
+        "exit_code": 0
+      },
+      {
+        "module": "controlled_representation",
+        "exit_code": 0
+      },
+      {
+        "module": "canonical",
+        "exit_code": 0
+      },
+      {
+        "module": "real",
+        "exit_code": 0
+      },
+      {
+        "module": "power",
+        "exit_code": 0
+      },
+      {
+        "module": "mdbench",
+        "exit_code": 0
+      },
+      {
+        "module": "hspc",
+        "exit_code": 0
+      },
+      {
+        "module": "ablation_sensitivity",
+        "exit_code": 0
+      }
+    ],
+    "main_figures": 6,
+    "paper_statistics_and_figures_passed": true,
+    "command": "python scripts/reproduce.py --module all --output-dir outputs/paper_check"
+  },
+  "documentation": {
+    "project_markdown_files": 11,
+    "main_reader_guides": 10,
+    "third_party_readmes": 6,
+    "local_links_checked": 22,
+    "broken_local_links": 0
+  },
+  "verification_commands": {
+    "package": "python scripts/validate_delivery.py --output outputs/package_check.json",
+    "power_integrity": "python experiments/power_systems/verify_integrity.py --report outputs/power_integrity.json"
+  },
+  "execution_scope": {
+    "fresh_demo_fit": true,
+    "archive_replay": true,
+    "baseline_training_repeated": false,
+    "full_experiment_training_repeated": false,
+    "clean_environment_install_repeated": false,
+    "linux_container_executed": false,
+    "note": "Executed with an existing isolated macOS environment. Full reruns and projection environments are described in the experiment guides."
+  },
+  "source_snapshot_sha256": {
+    "demo.py": "e7d2a2d1c8ecd3dee2b366663c2a1930fa40a240193d7e3ec768543264bcfad4",
+    "docs/provenance/ENGINE_VERSIONS.csv": "a8d8b96e8194e73d95de0354fffe41a0ea502bf1949b030986ab38af7e43d608",
+    "experiments/ablation_sensitivity/reproduce.py": "b3f71c16972c4f51a721fb8269cb09cbebf613c05262dd1b62decca9827ee390",
+    "experiments/canonical_systems/reproduce.py": "8555e95978431daa87faec9e1ed5c3ce1a8c680ba895c9ef6ec8d984668a9438",
+    "experiments/controlled_representation/reproduce.py": "9e74f6a222b0c8d70b18c068eaf83551953b953d3e935e454369d4567737fccd",
+    "experiments/hspc/scripts/reproduce_cached.py": "7541dbcf2e603fa9001447d855cf044f7deb98939e672524de6d6d4c596f8557",
+    "experiments/mdbench/scripts/reproduce.py": "5555a55ce5f0325401de079ccb5a8d92363e48a577ba48eae662e04ab206604c",
+    "experiments/power_systems/plot/build_figures.py": "53712bfa90f88be225e2a7289ddda67a907037eeb6038fa3f87fa94a6c0929b8",
+    "experiments/real_systems/plot/build_subplots.py": "df164215dbc287e526eb5fb16be289032d1b00b008888bb1856c8ec5aad45ceb",
+    "scripts/build_paper_figures.py": "6f6f8ff8a937ad58186a867dfc8c849d512425b2bf3bc22e4d91c94f08846042",
+    "scripts/figures/assets/ASSET_PROVENANCE.json": "dd11078336bc037db6ec88c1e1e26bef416fc4fa4d9884c528adbd6f74532005",
+    "scripts/figures/overview.py": "c6a4df798e57027d5b4758e61f4bca241b099566348642f91e18e89395b300d3",
+    "scripts/reproduce.py": "8d01a2fc1239d3b9449660f37f17fd617ce829d6398774965d9f44b7c78ac173",
+    "scripts/train.py": "d6496530428042b2a83f7137b69b33293eda44a01e7a896a89d1feb263f674cc",
+    "scripts/update_manifest.py": "90d4a1967e31a24a9c77bf13c73c0e0a0acf25b19c6530e1f225f5a839b11af4",
+    "scripts/validate_delivery.py": "b413baa695a139f6ce8c580ede790f3d5328c930904dbcf05f9f1264541ec3a3",
+    "scripts/validate_paper.py": "8edd278348f7b46d5a76e8f615de2224c2df6dad3848ebe46cdd6c7b8330289f"
+  }
+}

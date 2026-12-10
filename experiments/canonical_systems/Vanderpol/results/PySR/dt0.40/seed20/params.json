@@ -1,0 +1,128 @@
+{
+  "method": "PySR-rollout-MSE-complexity",
+  "data": "/home/data4/dataset/vanderpol/vdp_traj60_N30_dt40.npy",
+  "dt": 0.4,
+  "seed": 20,
+  "data_split": {
+    "protocol": "random_trajectory_level",
+    "n_trajectories": 60,
+    "n_train_trajectories": 42,
+    "n_validation_trajectories": 18,
+    "train_indices": [
+      52,
+      59,
+      30,
+      27,
+      0,
+      14,
+      42,
+      47,
+      56,
+      10,
+      3,
+      25,
+      33,
+      51,
+      13,
+      43,
+      6,
+      48,
+      49,
+      37,
+      41,
+      46,
+      38,
+      16,
+      19,
+      44,
+      54,
+      21,
+      40,
+      32,
+      34,
+      7,
+      22,
+      11,
+      20,
+      9,
+      58,
+      28,
+      31,
+      15,
+      26,
+      35
+    ],
+    "validation_indices": [
+      4,
+      23,
+      17,
+      57,
+      39,
+      12,
+      53,
+      5,
+      24,
+      36,
+      45,
+      2,
+      50,
+      18,
+      8,
+      1,
+      29,
+      55
+    ]
+  },
+  "selection_metric": "1/(1+validation_state_mse)+0.1*exp(-complexity/200)",
+  "inner_equation_rule": "minimum PySR training loss; complexity breaks ties",
+  "selected_hyperparameters": {
+    "niterations": 30,
+    "populations": 10,
+    "maxsize": 30,
+    "binary_operators": [
+      "+",
+      "-",
+      "*"
+    ]
+  },
+  "selection_validation_state_mse": 0.060577561368033876,
+  "selection_fitness": 1.0188396911014226,
+  "best_mse": 0.14081668422619656,
+  "final_mse_is_independent_test": false,
+  "best_complexity": 55,
+  "complexity_definition": "sum of SymPy RHS preorder nodes",
+  "best_fitness": 0.9525222326511477,
+  "rollout_integrator": "RK4",
+  "rollout_dt": 0.01,
+  "rollout_substeps_per_observation": 40,
+  "refit_time_seconds": 29.193206451134756,
+  "total_elapsed_seconds": 11035.385681373067,
+  "hyperparameter_grid": {
+    "niterations": [
+      30,
+      60,
+      100
+    ],
+    "populations": [
+      10,
+      20
+    ],
+    "maxsize": [
+      30,
+      50
+    ],
+    "binary_operators": [
+      [
+        "+",
+        "-",
+        "*"
+      ],
+      [
+        "+",
+        "-",
+        "*",
+        "/"
+      ]
+    ]
+  }
+}

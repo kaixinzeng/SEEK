@@ -1,0 +1,918 @@
+{
+  "case": "case57",
+  "shape": [
+    12,
+    21,
+    14
+  ],
+  "data_file": "/share/home/u2021071/seek_power_submit_20261104/power_system/power_systems/7_machine/data/dt0.05/case57_u.npy",
+  "data_sha256": "f31beb38d5b7946ed23c43efd9764d2ce0b98d82a11e05b8feb1997e2f5460f3",
+  "dt": 0.05,
+  "sim_dt": 0.005,
+  "outer_seed": 42,
+  "base_seed": 42,
+  "inner_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "test_idx": [
+    10,
+    9
+  ],
+  "pool_idx": [
+    0,
+    8,
+    5,
+    2,
+    1,
+    11,
+    4,
+    7,
+    3,
+    6
+  ],
+  "validation_fraction": 0.3,
+  "test_ratio": 0.1667,
+  "n_test": 2,
+  "n_pool": 10,
+  "derivative_source": "clean_ode",
+  "source_hashes": {
+    "koopman_symbolic_Sep02.py": "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+    "sindy_for_handi.py": "f5670c58c742bbec7d5c6770f8695c7b75d0ef4522b65be4dbf4ec37bcfcbc16",
+    "wsindy_for_handi.py": "acd5005a224b76f212ea9104e6a2374df0827f82fdac880674175327b5b8facd",
+    "run_python_pse.py": "53198397cd65ad9b06265ea787c2c70c97174106e594da1656be7560d40d15d8",
+    "pysr_for_handi.py": "819e4a956353cf3b564a34d2897ac7c4b8ebbcb9e355fb8cbed031b459372f92",
+    "eql_for_handi.py": "cf9620fba43104fa4fa477417d6d3d9cec651effba31f04ca71e9a3513c41530",
+    "compute_mse.py": "e69642ef77e858b8e09e828c1da36ccd0d2a34fcc1adb54f150a10ed741d508c",
+    "compute_nmse.py": "5f3b325d1b004dd250d733bee200a2ab2b1a03bf879ecf20f3e9232052836c27",
+    "compute_equation_complexity.py": "2cd36f1cdc1d682cc6995f4eb16e790c460f9ac0196dc7baf409f1f5f078df78",
+    "regressor.py": "3c5ea067735080a7e48102cd9a34bb3fe95ae7d4fc1b6e3e8f800eee36c38629",
+    "generate_power_data_fixed.py": "8cd5d4a63d2e8c91cd915d3fe2c9f5cf45da18e44c6059ce43f7f2d4b0c3cf37",
+    "equation_tools.py": "bdf6ad973c9c15439d87b85341da27833b26f920ea9af364c9dd43bdbf5b6685",
+    "seek_model_io.py": "91eb56bb2a7d8ddade0c369db13af708eeabff8489d63044da601ad515548a28"
+  },
+  "methods": [
+    "HANDI"
+  ],
+  "protocol": "shared complete-trajectory pool/test; native method selection/refit; PSE searches full pool without held-out validation",
+  "koopman_ordering_note": "identical pool rows reordered to align the primary default_rng split with RandomState baseline split; internal algorithm cross-validation remains native",
+  "python_paths": {
+    "HANDI": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+    "SINDy": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/sparse/bin/python",
+    "WSINDy": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/sparse/bin/python",
+    "PSE": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+    "PySR": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/pysr/bin/python",
+    "EQL": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/eql/bin/python",
+    "tools": "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python"
+  },
+  "repeats": [
+    {
+      "rep": 0,
+      "seed": 42,
+      "train_pool_indices": [
+        0,
+        7,
+        2,
+        9,
+        4,
+        3,
+        6
+      ],
+      "validation_pool_indices": [
+        8,
+        1,
+        5
+      ],
+      "train_original_indices": [
+        0,
+        7,
+        5,
+        6,
+        1,
+        2,
+        4
+      ],
+      "validation_original_indices": [
+        3,
+        8,
+        11
+      ],
+      "koopman_input_original_pool_indices": [
+        5,
+        3,
+        2,
+        7,
+        9,
+        8,
+        1,
+        0,
+        6,
+        4
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_00/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_00/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_00/koopman.json",
+          "--seed",
+          "42",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 1,
+      "seed": 43,
+      "train_pool_indices": [
+        8,
+        2,
+        5,
+        1,
+        7,
+        0,
+        4
+      ],
+      "validation_pool_indices": [
+        3,
+        9,
+        6
+      ],
+      "train_original_indices": [
+        3,
+        5,
+        11,
+        8,
+        7,
+        0,
+        1
+      ],
+      "validation_original_indices": [
+        2,
+        6,
+        4
+      ],
+      "koopman_input_original_pool_indices": [
+        0,
+        5,
+        3,
+        4,
+        1,
+        8,
+        7,
+        2,
+        9,
+        6
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_01/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_01/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_01/koopman.json",
+          "--seed",
+          "43",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 2,
+      "seed": 44,
+      "train_pool_indices": [
+        0,
+        6,
+        8,
+        5,
+        1,
+        3,
+        4
+      ],
+      "validation_pool_indices": [
+        2,
+        7,
+        9
+      ],
+      "train_original_indices": [
+        0,
+        4,
+        3,
+        11,
+        8,
+        2,
+        1
+      ],
+      "validation_original_indices": [
+        5,
+        7,
+        6
+      ],
+      "koopman_input_original_pool_indices": [
+        7,
+        8,
+        9,
+        2,
+        6,
+        0,
+        1,
+        4,
+        5,
+        3
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_02/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_02/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_02/koopman.json",
+          "--seed",
+          "44",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 3,
+      "seed": 45,
+      "train_pool_indices": [
+        8,
+        9,
+        6,
+        5,
+        7,
+        0,
+        3
+      ],
+      "validation_pool_indices": [
+        2,
+        4,
+        1
+      ],
+      "train_original_indices": [
+        3,
+        6,
+        4,
+        11,
+        7,
+        0,
+        2
+      ],
+      "validation_original_indices": [
+        5,
+        1,
+        8
+      ],
+      "koopman_input_original_pool_indices": [
+        7,
+        0,
+        1,
+        3,
+        5,
+        6,
+        4,
+        8,
+        9,
+        2
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_03/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_03/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_03/koopman.json",
+          "--seed",
+          "45",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 4,
+      "seed": 46,
+      "train_pool_indices": [
+        9,
+        6,
+        3,
+        2,
+        4,
+        8,
+        5
+      ],
+      "validation_pool_indices": [
+        7,
+        0,
+        1
+      ],
+      "train_original_indices": [
+        6,
+        4,
+        2,
+        5,
+        1,
+        3,
+        11
+      ],
+      "validation_original_indices": [
+        7,
+        0,
+        8
+      ],
+      "koopman_input_original_pool_indices": [
+        1,
+        3,
+        7,
+        5,
+        6,
+        9,
+        0,
+        8,
+        2,
+        4
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_04/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_04/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_04/koopman.json",
+          "--seed",
+          "46",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 5,
+      "seed": 47,
+      "train_pool_indices": [
+        5,
+        3,
+        8,
+        0,
+        9,
+        6,
+        7
+      ],
+      "validation_pool_indices": [
+        2,
+        1,
+        4
+      ],
+      "train_original_indices": [
+        11,
+        2,
+        3,
+        0,
+        6,
+        4,
+        7
+      ],
+      "validation_original_indices": [
+        5,
+        8,
+        1
+      ],
+      "koopman_input_original_pool_indices": [
+        5,
+        3,
+        8,
+        9,
+        6,
+        4,
+        7,
+        2,
+        1,
+        0
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_05/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_05/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_05/koopman.json",
+          "--seed",
+          "47",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 6,
+      "seed": 48,
+      "train_pool_indices": [
+        6,
+        9,
+        8,
+        4,
+        1,
+        3,
+        0
+      ],
+      "validation_pool_indices": [
+        7,
+        5,
+        2
+      ],
+      "train_original_indices": [
+        4,
+        6,
+        3,
+        1,
+        8,
+        2,
+        0
+      ],
+      "validation_original_indices": [
+        7,
+        11,
+        5
+      ],
+      "koopman_input_original_pool_indices": [
+        3,
+        8,
+        5,
+        6,
+        2,
+        7,
+        4,
+        9,
+        1,
+        0
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_06/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_06/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_06/koopman.json",
+          "--seed",
+          "48",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 7,
+      "seed": 49,
+      "train_pool_indices": [
+        1,
+        7,
+        2,
+        4,
+        6,
+        5,
+        8
+      ],
+      "validation_pool_indices": [
+        9,
+        0,
+        3
+      ],
+      "train_original_indices": [
+        8,
+        7,
+        5,
+        1,
+        4,
+        11,
+        3
+      ],
+      "validation_original_indices": [
+        6,
+        0,
+        2
+      ],
+      "koopman_input_original_pool_indices": [
+        8,
+        1,
+        2,
+        0,
+        3,
+        9,
+        6,
+        7,
+        4,
+        5
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_07/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_07/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_07/koopman.json",
+          "--seed",
+          "49",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 8,
+      "seed": 50,
+      "train_pool_indices": [
+        2,
+        4,
+        1,
+        5,
+        3,
+        9,
+        0
+      ],
+      "validation_pool_indices": [
+        7,
+        8,
+        6
+      ],
+      "train_original_indices": [
+        5,
+        1,
+        8,
+        11,
+        2,
+        6,
+        0
+      ],
+      "validation_original_indices": [
+        7,
+        3,
+        4
+      ],
+      "koopman_input_original_pool_indices": [
+        4,
+        1,
+        8,
+        7,
+        2,
+        0,
+        9,
+        3,
+        5,
+        6
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_08/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_08/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_08/koopman.json",
+          "--seed",
+          "50",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    },
+    {
+      "rep": 9,
+      "seed": 51,
+      "train_pool_indices": [
+        6,
+        7,
+        8,
+        1,
+        0,
+        5,
+        9
+      ],
+      "validation_pool_indices": [
+        3,
+        4,
+        2
+      ],
+      "train_original_indices": [
+        4,
+        7,
+        3,
+        8,
+        0,
+        11,
+        6
+      ],
+      "validation_original_indices": [
+        2,
+        1,
+        5
+      ],
+      "koopman_input_original_pool_indices": [
+        6,
+        3,
+        1,
+        2,
+        9,
+        7,
+        5,
+        8,
+        0,
+        4
+      ],
+      "koopman_validation_fraction": 0.3,
+      "commands": {
+        "HANDI": [
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/.envs/power/bin/python",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/diagnostic_launcher.py",
+          "--source",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/koopman_symbolic_Sep02.py",
+          "--sha256",
+          "cb88c4ea152bb9f320f1f444b9f0c7e00c21335278e6881e9c2abe03b4b2f732",
+          "--budget-seconds",
+          "86400",
+          "--diagnostics",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_09/diagnostics",
+          "--",
+          "--input",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/splits/rep_09/koopman_pool.npy",
+          "--dt",
+          "0.05",
+          "--output",
+          "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK/results/case57_dt0.05_10runs_20261105_151109_941406_122727/runs/handi/rep_09/koopman.json",
+          "--seed",
+          "51",
+          "--validation-fraction",
+          "0.3",
+          "--resource-tier",
+          "2",
+          "--parallel-workers",
+          "8"
+        ]
+      }
+    }
+  ],
+  "parallel_repeats": 2,
+  "slurm_resources": {
+    "SLURM_CPUS_PER_TASK": "16",
+    "SLURM_MEM_PER_NODE": "98304",
+    "SLURM_JOB_ID": "122727"
+  },
+  "configuration": {
+    "protocol": "mixed_dt",
+    "case": "57",
+    "case_tag": "case57",
+    "machines": 7,
+    "dt": 0.05,
+    "eval_dt": 0.005,
+    "trajectories": 12,
+    "training_points": 21,
+    "data_seed": 42,
+    "outer_seed": 42,
+    "base_seed": 42,
+    "repeats": 10,
+    "validation_fraction": 0.3,
+    "test_ratio": 0.1667,
+    "cpus": 16,
+    "memory_gb": 96,
+    "workers": 8,
+    "pysr_jobs": 8,
+    "parallel_repeats": 2,
+    "slurm_days": 7,
+    "koopman_resource_tier": 2,
+    "koopman_budget_hours": 24,
+    "PSE_time_limit": 20,
+    "rtol": 1e-10,
+    "atol": 1e-12,
+    "noise_std": 0,
+    "dperturb": 0.01,
+    "speed_perturb_hz": 0.01,
+    "WSINDy_K_step": 2,
+    "SINDy_WSINDy_polyorders": "1",
+    "blas_threads": 1
+  },
+  "project_dir": "/share/home/u2021071/seek_power_submit_20261104/power_system/new_runs/native_remaining_20261105_150930/7_machine/dt0.05/SEEK",
+  "protocol_id": "mixed_dt",
+  "checkpoint_root": "/share/home/u2021071/seek_power_submit_20261104/power_system/utils/core/artifact_checkpoints/mixed_dt/case57_dt0.05_10runs_20261105_151109_941406_122727",
+  "evaluation_reference": {
+    "shape": [
+      2,
+      201,
+      14
+    ],
+    "dt": 0.005,
+    "horizon": 1.0,
+    "reference_stride_to_training": 10,
+    "training_excludes_dense_reference": true,
+    "dataset_manifest_sha256": "59369715565905db13e85b396893429dda15202a2188fbb2485bea5332db499b"
+  },
+  "input_checksums": {
+    "pool.npy": "16cdc2ee31b83ce0e6b4f4869d82fc131e82c1e2ddde13dd2fca67ce956c3383",
+    "test.npy": "ebfeaffb7520bc42789758c9dfd3cfcee40903891ae50584b9674858d4dfd6be",
+    "test_coarse.npy": "72412c1160010ceacbfda479c9ea3cd73f5f6b510c551d50eb5e04c6a1bdb772",
+    "test_derivative.npy": "2de4f1ca05c33cd19121d04d3e2035c9aba09e19384e0166b5825052fed69228",
+    "splits/rep_04/validation.npy": "7f7264463f606700cb823578328a50854a88196787977ab0e44f545d39785f64",
+    "splits/rep_04/train.npy": "6ffcb9e624c587d0bfd668ebca09416a25791b7cb5de5fe0c0545ff1b746d933",
+    "splits/rep_04/koopman_pool.npy": "60482d5a3e92bca956d93908a23e397af94f2af2f6381d6ffef5da828cb3f106",
+    "splits/rep_09/validation.npy": "3740443e82a4e23dc4fdcca33b0b09aaab5c3c760f0ae9546fb6850b78b9f9b4",
+    "splits/rep_09/train.npy": "a94f1fb859be003f746e5100a7a2d0a936ad6098e732c47c7e4f3c1d93dbbadc",
+    "splits/rep_09/koopman_pool.npy": "2e6557ae0bd92f18dbce06d5dabade93e95e823d621e58917749be3bcda3aa84",
+    "splits/rep_03/validation.npy": "6aac91ba8ffade732166510d181f262129c4ebd22d06f798aac83198ccbd6492",
+    "splits/rep_03/train.npy": "3a2e4940376535c5b3f57b9cca6d14dec6fdf0167978c2da9a3797a38cf5daad",
+    "splits/rep_03/koopman_pool.npy": "c7e1f7881158fef5dfb41fc518a063e6430a30aa8b9d45f9cc10c49f7ad94889",
+    "splits/rep_08/validation.npy": "c7663fa4813416ecbc2382246d69898a9f16588a7706a13bc81f170f4c086674",
+    "splits/rep_08/train.npy": "00b334e0410864cafea312f9f56cc6f703f5d2ff02a5c8afaf432705c5c5f2ba",
+    "splits/rep_08/koopman_pool.npy": "6691bef1d31b26bfde131f557e223400ce3e710b143b1dcd4bf36a7b3f3c97fe",
+    "splits/rep_02/validation.npy": "bbbc173221bdf38e8f4d65d48308224dd5bf08676f213ed67ca87c07789fb863",
+    "splits/rep_02/train.npy": "bade2a68ea0bfd579f5109da7e3fe687f32e7f87eae13da6a5e1ba2f80a6c661",
+    "splits/rep_02/koopman_pool.npy": "27fb5ba0070ff1b8d68bf728656ceaee030f67c97dd6e6e5ee7d191e6b7e356b",
+    "splits/rep_07/validation.npy": "4158ba29c7d7b8204b9b2f18a8c6e03239854e7dd0ab2f8531228188e8cef7df",
+    "splits/rep_07/train.npy": "ec044c1503e5d17cf68dcde6901161bac2e448ae96e298e93f56b37f31cacbe1",
+    "splits/rep_07/koopman_pool.npy": "b95e8fca65c9203506e172126ad2f54e30f0dea040b0490c759533cd1869233d",
+    "splits/rep_01/validation.npy": "6db27371155bd8375fb989712a988757695edfbd4c4bbcce11b5ed2a4ba96884",
+    "splits/rep_01/train.npy": "bf06d10e515e620bcb397c64ed5833c13c02630424882758fb7cf776a720d8a4",
+    "splits/rep_01/koopman_pool.npy": "9a60f2c6bc4c17723bf2cbbe466c1e03b515ae0655c0f0632c8d6219f9ee5a33",
+    "splits/rep_06/validation.npy": "7e2e5878d14d185e2498a55ce3193fda1e60daa18e811d91f41b70e0c3043685",
+    "splits/rep_06/train.npy": "a7e42593833e80080231d20a1d4ac53ce328d1c19065a2b93c61f09da6181b2c",
+    "splits/rep_06/koopman_pool.npy": "3a14ec8b60ae0fc08e9fd22c416b355d844073c4cd000739b9d01cb9fbcc4fa8",
+    "splits/rep_00/validation.npy": "ecad8e96dd6b691136a57bd5756fcde7107aa00af6a51ef1e193703e8fca5e4a",
+    "splits/rep_00/train.npy": "2245f67ccd6118818909848725103c3f3397d1b3b4c2f479206a1e429ddae315",
+    "splits/rep_00/koopman_pool.npy": "47bdeed02f0601d147dd5c153ec5bc894ba0a5539fa0caac8e8a25006ca4959d",
+    "splits/rep_05/validation.npy": "75bb38ea1bb42d91bc6fe0b67f54eb33873ea125743bc7d6e8c1d22a1908f187",
+    "splits/rep_05/train.npy": "f267a9d850ed616ebca23410c6f23a69bfe599c289d85456444f42a00292b561",
+    "splits/rep_05/koopman_pool.npy": "e471f30ef7324dfaa9bdb1dff5dee0635b0f2a9e5867f712483403fead169ce9",
+    "splits/rep_04/indices.json": "35ff4dc6aa959bcbf5727401c3e9d7ad630c1862d89effc14dbdd77f8e3ef791",
+    "splits/rep_09/indices.json": "a101054582af529545150e901c30ca5453c0711ab09f59bf54584dfc79fae90b",
+    "splits/rep_03/indices.json": "36ca76c5a4cadb8eccdf3290878702067b56fabc2452d276c171fb56cb6a9385",
+    "splits/rep_08/indices.json": "c274de7d2f371dfb948c9dd759ea1f2339099aee6392c0e631a2bc47b25db909",
+    "splits/rep_02/indices.json": "d083ea3d246632819748645fd840cd4f9b26ac3552a4205fc9c90be01fdae5f2",
+    "splits/rep_07/indices.json": "684df8ec72bc4a380f1f1b425872d741ff9e969962a15a5ee0db15c7f28c1a03",
+    "splits/rep_01/indices.json": "5f45e289addd1955e35693b3143275a790602d0c0464fd1d301a6e10c15a373c",
+    "splits/rep_06/indices.json": "f442c62bcdf0665ede3b17afa5ff696237a3432b275ddc247c4f08bc111ef1ce",
+    "splits/rep_00/indices.json": "b9fbcb24de33c8fb072e82c25499f93ce29b3709a0ebe41ab193810dda6aa470",
+    "splits/rep_05/indices.json": "396f1c29909e96feb4f6bde86f05fb124ce24d808503dd2b65f5f6e7d3866f99"
+  }
+}
